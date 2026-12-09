@@ -1,0 +1,13 @@
+<section id="fails">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">It runs. Is it right?</p>
+<h2>Four ways working software still fails</h2>
+<div class="rows">
+<div class="row"><p class="k">Monday</p><p>A student searches “iphone”. The office logged it as “iPhone 13, black”. Search finds nothing.</p></div>
+<div class="row"><p class="k">Tuesday</p><p>The agent added a login system and a photo upload that nobody asked for. Half the features are untested.</p></div>
+<div class="row"><p class="k">Wednesday</p><p>A quick fix to search breaks reporting: new items stop saving their location. Nobody notices for a week.</p></div>
+<div class="row"><p class="k">Thursday</p><p>It works on the developer’s laptop, but crashes on the hostel office PC: a missing dependency.</p></div>
+</div>
+<p class="lead">For each one: <b>which practice would have prevented it, or caught it early?</b></p>
+<aside>(3 min) Every one of these apps “runs”. Read each line and let the room answer before you reveal. Monday: nobody specified how search should match (case? which fields?), so it is a requirements and specification problem (session 1). Tuesday: the builder had no limits, so it built too much and checked too little (session 2: bounded building). Wednesday: a change broke something that used to work, which is a regression; a regression test that runs after every change could have caught it early (session 3). Thursday: nobody verified the release in the place it will run (session 4). Accept answers that name more than one practice: real failures usually have more than one cause. Key line: “Running is not the same as correct.”</aside>
+</section>

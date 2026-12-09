@@ -6,6 +6,21 @@ Running thread on every deck: a small lifecycle strip **SPECIFY → BUILD → RE
 ---
 # Deck 1: Specification-Driven Development with AI Coding Agents (9 Dec, 14:00)
 
+**New S1 timing:** about 15 min lifecycle block (slides 1–8) + 20 min spec concepts + 40 min lab + 10 debrief + 5 exit ticket.
+
+**Lifecycle block (why the sessions come in this order)**
+- **Cover + "You are a forward deployed engineer"** (1.5 min)
+- **An assignment is not a product** (2 min) · Assignment: "Implement binary search; pass these 10 tests" vs Product: "Our hostel needs a lost-and-found app" · Pairs list 3 questions for the warden (60 s).
+- **Four ways working software still fails** (3 min) · Mon: search for "iphone" misses "iPhone 13" (spec) · Tue: agent adds login + photo upload nobody asked for (bounded build) · Wed: a search fix stops reports saving location (regression) · Thu: works on the laptop, crashes on the office PC (release verification) · Ask: which practice would have prevented it or caught it early?
+- **The SDLC loop** (3 min) · Requirements → Design + Build → Test → Review + Release → Operate + Learn (beyond this workshop) ↺ · Real example: Knight Capital, 1 Aug 2012 (US SEC): a release reached 7 of 8 servers; old code ran on the 8th; about 45 min of unintended orders; losses over $460M.
+- **Finding a mistake late means more rework, and more harm** (1.5 min) · Same missing rule at spec time (₹), building (₹₹), testing (₹₹₹), after release (₹₹₹₹ + trust). An illustration, not a law.
+- **AI speeds up writing code. The rest of the loop is still yours.** (1.5 min)
+- **One product. Four questions. Four sessions.** (2.5 min) · S1 right thing? · S2 build within limits? · S3 stays correct? · S4 enough evidence? · The rule (you own the spec, the evidence and the decision) · Vote: all tests pass, warden says launch today: release, hold or need more evidence? (retaken in S4).
+
+S2–S4 each open with a 2–3 min **recap** slide: the same four-question map, the current session highlighted. S4's recap retakes the release vote; S4's debrief compares the votes.
+
+**Then the spec part, as before:**
+
 1. **Specification-Driven Development with AI Coding Agents** · ACM India Winter School 2026 · Koundinya · *Notes:* say who you are in 1 line; this is session 1 of 4.
 2. **For the next 2 days, you are a forward deployed engineer** · Client: IITH Hostel Office · Problem: a messy lost-and-found notebook · Teammate: an AI coding agent · *Notes:* FDEs sit with a client, turn vague problems into working software, and own the outcome. Same app for all 4 sessions.
 3. **The rule for all 4 sessions** · "You own the specification, the evidence and the decision. The agent helps implement." · *Notes:* come back to this slide in every session.
@@ -17,7 +32,7 @@ Running thread on every deck: a small lifecycle strip **SPECIFY → BUILD → RE
 9. **Spec → Plan → Tasks → Code** · Diagram: SPEC.md → PLAN.md (small tasks, each with a check) → agent implements one task at a time · *Notes:* we use plain markdown, which works with any agent. (Optional mention: tools such as GitHub Spec Kit automate this flow.)
 10. **Files the agent can load: SPEC.md and AGENTS.md** · Agents don't remember your last chat. Files persist, and the agent loads them into its context each time. · `SPEC.md` = what to build · `AGENTS.md` = how to work in this repo · *Notes:* be precise: loading a file into context does not guarantee the agent follows it. That's why we still verify (sessions 3–4). Link to Amrit's context engineering and Avni's memory sessions.
 11. **Technique: "Interview me first"** · Prompt: "Do NOT write code. List up to 5 ambiguities in this spec and ask me one question each." · *Notes:* the agent asks and you decide. Never let it answer its own questions.
-12. **Lab 1 (45 min)** · `git checkout s1-start` · 1. Find 3 ambiguities with no AI (10) · 2. Write SPEC.md: ≥5 ACs, ≥1 boundary, ≥1 negative, ≥2 non-goals (15) · 3. Agent critique, 10 min max (10) · 4. Agent drafts PLAN.md, you edit it, add 1 rule to AGENTS.md (10) · *Notes:* walk the room; look for "should be easy"-type criteria.
+12. **Lab 1 (40 min)** · `git checkout s1-start` · 1. Find 3 ambiguities with no AI (10) · 2. Write SPEC.md: ≥5 ACs, ≥1 boundary, ≥1 negative, ≥2 non-goals (15) · 3. Agent critique, 5 min max (5) · 4. Agent drafts PLAN.md, you edit it, add 1 rule to AGENTS.md (10) · *Notes:* walk the room; look for "should be easy"-type criteria.
 13. **Debrief** · Two pairs show one criterion that changed after the agent's critique · *Notes:* ask what would have gone wrong if they hadn't changed it.
 14. **Exit ticket (individual, no AI, 5 min)** · Rewrite as one testable acceptance criterion: "Search should be fast and easy to use." · *Notes:* collect on paper or a form.
 

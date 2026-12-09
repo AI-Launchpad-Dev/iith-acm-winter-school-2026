@@ -1,1 +1,74 @@
-{"v":5,"createdOnFiles":{"v":1,"at":"2026-12-07T11:45:00Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},"title":"S1 · Specification-Driven Development with AI Coding Agents","order":["cover","fde","rule","demo","guesses","testable","worked","nongoals","pipeline","files","interview","lab","debrief","exit"],"sections":{"s1":{"description":"Why a vague request fails, even with a strong coding agent","start":"cover"},"s2":{"description":"How to write a spec: testable criteria, boundaries, negatives and non-goals","start":"testable"},"s3":{"description":"How the spec drives the agent: plan, context files and interviewing","start":"pipeline"},"s4":{"description":"Lab 1, debrief and exit ticket","start":"lab"}},"cover":"cover","faces":{"space-grotesk":{"family":"Space Grotesk","href":"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"},"inter":{"family":"Inter","href":"https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"},"jetbrains-mono":{"family":"JetBrains Mono","href":"https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}},"designSystems":[]}
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-07T11:45:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "S1 · Specification-Driven Development with AI Coding Agents",
+  "order": [
+    "cover",
+    "fde",
+    "product",
+    "fails",
+    "sdlc",
+    "cost",
+    "ai",
+    "questions",
+    "demo",
+    "guesses",
+    "testable",
+    "worked",
+    "nongoals",
+    "pipeline",
+    "files",
+    "interview",
+    "lab",
+    "debrief",
+    "exit"
+  ],
+  "sections": {
+    "s0": {
+      "description": "Why the four sessions come in this order: the software development lifecycle through problem statements (15 min)",
+      "start": "cover"
+    },
+    "s1": {
+      "description": "Why a vague request fails, even with a strong coding agent",
+      "start": "demo"
+    },
+    "s2": {
+      "description": "How to write a spec: testable criteria, boundaries, negatives and non-goals",
+      "start": "testable"
+    },
+    "s3": {
+      "description": "How the spec drives the agent: plan, context files and interviewing",
+      "start": "pipeline"
+    },
+    "s4": {
+      "description": "Lab 1, debrief and exit ticket",
+      "start": "lab"
+    }
+  },
+  "cover": "cover",
+  "faces": {
+    "space-grotesk": {
+      "family": "Space Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

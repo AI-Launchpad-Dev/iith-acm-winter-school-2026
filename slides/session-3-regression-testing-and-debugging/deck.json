@@ -1,1 +1,60 @@
-{"v": 5, "createdOnFiles": {"v": 1, "at": "2026-12-07T11:43:00Z"}, "lists": "css", "format": {"v": 1, "shared": ["project/deck.css"]}, "title": "S3 · Regression Testing and Agent-Assisted Debugging", "order": ["cover", "board", "demo", "promise", "meaningful", "gaming", "rule", "loop", "hypotheses", "lab", "debrief", "exit"], "sections": {"s1": {"description": "Why fixes break things, and how tests keep promises", "start": "cover"}, "s2": {"description": "Tests the agent can’t game, and a debugging loop that finds causes", "start": "gaming"}, "s3": {"description": "Lab 3, debrief and exit ticket", "start": "lab"}}, "cover": "cover", "faces": {"space-grotesk": {"family": "Space Grotesk", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"}, "inter": {"family": "Inter", "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"}, "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}}, "designSystems": []}
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-07T11:43:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "S3 · Regression Testing and Agent-Assisted Debugging",
+  "order": [
+    "cover",
+    "recap",
+    "board",
+    "demo",
+    "promise",
+    "meaningful",
+    "gaming",
+    "rule",
+    "loop",
+    "hypotheses",
+    "lab",
+    "debrief",
+    "exit"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Why fixes break things, and how tests keep promises",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Tests the agent can’t game, and a debugging loop that finds causes",
+      "start": "gaming"
+    },
+    "s3": {
+      "description": "Lab 3, debrief and exit ticket",
+      "start": "lab"
+    }
+  },
+  "cover": "cover",
+  "faces": {
+    "space-grotesk": {
+      "family": "Space Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

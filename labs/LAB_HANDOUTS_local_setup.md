@@ -10,7 +10,7 @@ ACM India Winter School 2026 · IIT Hyderabad · 9–10 Dec
 
 ---
 
-## Lab 1 (S1): Turn a vague request into a spec (45 min)
+## Lab 1 (S1): Turn a vague request into a spec (40 min)
 `git checkout s1-start` · Open `docs/warden_email.md` and `docs/SPEC_TEMPLATE.md`
 
 **Step 1. Find the ambiguities yourself, with no AI (10 min).**
@@ -20,7 +20,7 @@ Read the email. In the template's §7 table, list at least 3 sentences that two 
 - At least **5 acceptance criteria** in Given/When/Then form, including **1 boundary case** (an edge value such as "found today") and **1 negative case** (something that must be rejected).
 - At least **2 non-goals**: what you will deliberately *not* build.
 
-**Step 3. Have the agent critique your spec. Strict limit: 10 minutes.**
+**Step 3. Have the agent critique your spec. Strict limit: 5 minutes.**
 ```
 Read docs/warden_email.md and docs/SPEC.md. Do NOT write any code.
 Act as a careful engineer who will implement this spec.

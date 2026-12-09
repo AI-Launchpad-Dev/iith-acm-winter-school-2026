@@ -83,7 +83,7 @@ body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
 <p class="small">Koundinya · 9 December 2026 · 14:00–15:30</p>
 
 </section>
-</div></div><details class="notes"><summary>Speaker notes</summary><div>Introduce yourself in one line. This is session 1 of 4. All four sessions use the same small app, and each one adds one engineering skill: specify, build, repair, verify. Today is “specify”.</div></details><div class="frame"><div class="scale"><section id="fde">
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Introduce yourself in one line. This is session 1 of 4. All four sessions use the same small app, and each one adds one engineering skill: specify, build, repair, verify. Today is “specify”. Timing for today: about 15 minutes on why the sessions come in this order (the lifecycle, slides 2–8: about 1.5 minutes for this slide and the next), 20 minutes on specs, a 40‑minute lab, 10 minutes debrief and a 5‑minute exit ticket.</div></details><div class="frame"><div class="scale"><section id="fde">
 <div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
 <p class="eyebrow">Your role for the next two days</p>
 <h2>You are a forward deployed engineer</h2>
@@ -95,12 +95,89 @@ body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
 <p class="lead">One app, “Hostel Lost &amp; Found”, carries us through all four sessions.</p>
 
 </section>
-</div></div><details class="notes"><summary>Speaker notes</summary><div>A forward deployed engineer sits with a client, turns a fuzzy problem into working software, and owns the outcome. Keep this framing brief: it is motivation, not a topic. Everyone works on the same small Python command-line app, so the skills are the focus, not the framework.</div></details><div class="frame"><div class="scale"><section id="rule" class="accent" style="justify-content:center">
-<p class="eyebrow" style="color:#13203A">The rule for all four sessions</p>
-<p class="big" style="color:#13203A">You own the specification, the evidence and the decision. The agent helps implement.</p>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>A forward deployed engineer sits with a client, turns a fuzzy problem into working software, and owns the outcome. Keep this framing brief: it is motivation, not a topic. Everyone works on the same small Python command-line app, so the skills are the focus, not the framework.</div></details><div class="frame"><div class="scale"><section id="product">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Why software engineering exists</p>
+<h2>An assignment is not a product</h2>
+<div class="pair">
+<div class="good"><p class="label">Assignment</p><p>“Implement binary search. Your code must pass these 10 test cases.”</p><p class="small" style="color:#163D24;margin-top:12px">Someone already decided what “correct” means.</p></div>
+<p class="arrow">vs</p>
+<div class="bad"><p class="label">Product</p><p>“Our hostel needs a lost‑and‑found app. Can you build one?”</p><p class="small" style="color:#5A1A20;margin-top:12px">What “correct” means hasn’t been decided yet.</p></div>
+</div>
+<p class="lead">Turn to your neighbour: list <b>three questions</b> you would ask the warden before writing any code. <span class="small">(60 seconds)</span></p>
 
 </section>
-</div></div><details class="notes"><summary>Speaker notes</summary><div>Come back to this slide at the start of every session. Today is about owning the specification. Session 2 is delegating within limits, session 3 is evidence, and session 4 is the decision.</div></details><div class="frame"><div class="scale"><section id="demo">
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(2 min) Most students have only done assignments, where the problem, the inputs and the tests are handed to them. In a product, nobody hands you the tests; you have to work out what “correct” means with the client, build it, keep it working as it changes, and decide when it is safe to ship. That whole journey is what we call the software development lifecycle. Take 3 or 4 questions from the room (expect: who uses it, what fields, how do we know the owner is real, what happens to old items). Say: “Hold on to these. They are exactly what session 1 is about.”</div></details><div class="frame"><div class="scale"><section id="fails">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">It runs. Is it right?</p>
+<h2>Four ways working software still fails</h2>
+<div class="rows">
+<div class="row"><p class="k">Monday</p><p>A student searches “iphone”. The office logged it as “iPhone 13, black”. Search finds nothing.</p></div>
+<div class="row"><p class="k">Tuesday</p><p>The agent added a login system and a photo upload that nobody asked for. Half the features are untested.</p></div>
+<div class="row"><p class="k">Wednesday</p><p>A quick fix to search breaks reporting: new items stop saving their location. Nobody notices for a week.</p></div>
+<div class="row"><p class="k">Thursday</p><p>It works on the developer’s laptop, but crashes on the hostel office PC: a missing dependency.</p></div>
+</div>
+<p class="lead">For each one: <b>which practice would have prevented it, or caught it early?</b></p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(3 min) Every one of these apps “runs”. Read each line and let the room answer before you reveal. Monday: nobody specified how search should match (case? which fields?), so it is a requirements and specification problem (session 1). Tuesday: the builder had no limits, so it built too much and checked too little (session 2: bounded building). Wednesday: a change broke something that used to work, which is a regression; a regression test that runs after every change could have caught it early (session 3). Thursday: nobody verified the release in the place it will run (session 4). Accept answers that name more than one practice: real failures usually have more than one cause. Key line: “Running is not the same as correct.”</div></details><div class="frame"><div class="scale"><section id="sdlc">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">The software development lifecycle (SDLC)</p>
+<h2>Every product goes round this loop, again and again</h2>
+<div class="flow">
+<div class="node"><p class="tag">Requirements</p><h3>What should it do?</h3><p>Talk to the client. Write it down so it can be checked.</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">Design + Build</p><h3>Make it</h3><p>Plan small steps. Write the code.</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">Test</p><h3>Does it work, and keep working?</h3><p>Check it now, and after every change.</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">Review + Release</p><h3>Is it safe to ship?</h3><p>Someone else checks. Then decide.</p></div>
+<p class="to">→</p>
+<div class="node" style="opacity:.6;border-style:dashed"><p class="tag">Operate + Learn</p><h3>Is it still OK?</h3><p>Users, bugs, new needs. Beyond this workshop.</p></div>
+</div>
+<p class="small">↺ What you learn in operation sends you back to requirements.</p>
+<div class="row" style="grid-template-columns:340px 1fr"><p class="k">Real example</p><p><b>Knight Capital, 1 Aug 2012.</b> A new release reached only seven of its eight servers. On the eighth, old code switched on and sent millions of unintended orders for <b>about 45 minutes</b>. Losses: <b>more than $460 million</b> (US SEC).</p></div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(3 min) Walk the loop with Hostel Lost &amp; Found: requirements = what the warden needs; build = the code; test = checks that run on every change; review and release = someone else looks, then we decide to ship. After release come operation, monitoring and maintenance (users report bugs, needs change), which sends you back to the start: that is why it is a loop, not a straight line. Real teams do not do these strictly one after another; testing and feedback happen all the time. Knight Capital: a US trading firm. Per the SEC’s 2013 order, a new release was deployed to seven of eight servers; on the eighth, old unused code was triggered and sent millions of unintended orders. The runaway trading lasted about 45 minutes, and the losses came to more than $460 million. An incomplete deployment switched on old code, and there were no adequate checks to catch it before it did damage: a release and verification failure, not a typo. Our workshop goes as far as deciding a release is ready; running it in production is beyond these four sessions.</div></details><div class="frame"><div class="scale"><section id="cost">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Why the order matters</p>
+<h2>Finding a mistake late means more rework, and more harm</h2>
+<p class="lead">Same missing rule: “a claimant must answer the item’s secret question”.</p>
+<div class="timeline">
+<div class="slot"><p class="tag">At spec time</p><p class="min">₹</p><p>Add one sentence to the spec.</p></div>
+<div class="slot"><p class="tag">While building</p><p class="min">₹₹</p><p>Change the code and its tests.</p></div>
+<div class="slot"><p class="tag">In testing</p><p class="min">₹₹₹</p><p>Fix it and re‑run every test that touches claims.</p></div>
+<div class="slot"><p class="tag">After release</p><p class="min">₹₹₹₹ + trust</p><p>Items already handed to the wrong people. Apologise. Repair records.</p></div>
+</div>
+<p class="small">An illustration, not a law: the point is the direction.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(1.5 min) Make it concrete: if we never wrote down that owners must prove ownership, how expensive is that mistake, depending on when we notice it? At spec time it is one sentence. After release, earphones and ID cards have already gone to the wrong people and you cannot undo that. You may hear claims like “100 times more expensive”; the exact multipliers are disputed, so don’t quote numbers. The direction is what matters, and it is why we start with the spec.</div></details><div class="frame"><div class="scale"><section id="ai">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">What changes with AI coding agents</p>
+<h2>AI speeds up writing code. The rest of the loop is still yours.</h2>
+<div class="cards two">
+<div class="card"><p class="tag">AI can speed up</p><h3>Typing and trying</h3><p>Writing code, drafting tests, suggesting fixes, summarising a diff.</p></div>
+<div class="card"><p class="tag">You still own</p><h3>Deciding and proving</h3><p>What to build and what not to. Whether the evidence is enough. Whether to ship.</p></div>
+</div>
+<p class="lead">When code arrives in minutes, a vague spec, a missing test or a skipped review hurts <b>sooner</b>, not later.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(1.5 min) A common belief: “AI writes the code, so I don’t need all this process.” It is the other way round. AI can make code generation much faster, but it does not know what your client wants, it will confidently fill gaps with guesses, and it can produce a lot of code you have not checked. So the parts of the loop around the code (specify, test, review, decide) matter more, not less. That is the shape of these four sessions.</div></details><div class="frame"><div class="scale"><section id="questions" class="dark">
+<p class="eyebrow">Our next two days</p>
+<h2>One product. Four questions. Four sessions.</h2>
+<div class="timeline">
+<div class="slot" style="background:#1d2c4c;border-color:#F2A93B"><p class="tag" style="color:#F2A93B">S1 · Today 14:00 · Specify</p><h3 style="color:#F7F6F2">Are we building the right thing?</h3><p style="color:#C9D3E6">You write: SPEC.md</p></div>
+<div class="slot" style="background:#1d2c4c;border-color:#3a4a6b"><p class="tag" style="color:#9FB0CC">S2 · Today 15:45 · Build</p><h3 style="color:#F7F6F2">Can an agent build it, within limits we set?</h3><p style="color:#C9D3E6">You get: a working slice</p></div>
+<div class="slot" style="background:#1d2c4c;border-color:#3a4a6b"><p class="tag" style="color:#9FB0CC">S3 · Tomorrow 9:00 · Repair</p><h3 style="color:#F7F6F2">Does it stay correct when it changes?</h3><p style="color:#C9D3E6">You add: a regression test</p></div>
+<div class="slot" style="background:#1d2c4c;border-color:#3a4a6b"><p class="tag" style="color:#9FB0CC">S4 · Tomorrow 10:45 · Verify</p><h3 style="color:#F7F6F2">Is there enough evidence to release?</h3><p style="color:#C9D3E6">You make: a release decision</p></div>
+</div>
+<p class="lead" style="color:#F2A93B">The rule for all four sessions: <b>you</b> own the specification, the evidence and the decision. The agent helps implement.</p>
+<p class="lead">Vote now: the agent finishes the app and <b>all its tests pass</b>. The warden says “launch today”. <b>Release, hold, or need more evidence?</b></p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(2.5 min) Each session answers one question and hands its output to the next: the spec drives the build, the build gets tests, and the tests and spec feed the release decision. These are teaching milestones, not rigid phases. Read the rule aloud: it is the one sentence to remember for all four sessions. Then take the vote by show of hands and write the counts on the board or in your notes: “Release __ / Hold __ / Need more evidence __”. Don’t discuss it now. Say: “We will take the same vote in session 4, after you have seen what passing tests can miss.”</div></details><div class="frame"><div class="scale"><section id="demo">
 <div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
 <p class="eyebrow">Live demo</p>
 <h2>A vague prompt vs a spec, judged by the same checks</h2>
@@ -200,18 +277,18 @@ body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
 </section>
 </div></div><details class="notes"><summary>Speaker notes</summary><div>This flips the usual pattern: instead of the agent jumping to code, it acts as a careful reviewer of your spec. Demo it live on the warden’s email if time allows (about 2 minutes). In the lab this step is limited to 10 minutes so pairs don’t get lost in negotiation with the agent.</div></details><div class="frame"><div class="scale"><section id="lab">
 <div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
-<p class="eyebrow">Lab 1 · 45 minutes · pairs</p>
+<p class="eyebrow">Lab 1 · 40 minutes · pairs</p>
 <h2>Turn the warden’s email into a spec</h2>
 <div class="timeline">
 <div class="slot"><p class="min">10 min</p><h3>Find ambiguities</h3><p>No AI. List 3 or more sentences in the email that could be built two ways.</p></div>
 <div class="slot"><p class="min">15 min</p><h3>Write SPEC.md</h3><p>5+ acceptance criteria, 1+ boundary, 1+ negative, 2+ non‑goals.</p></div>
-<div class="slot"><p class="min">10 min</p><h3>Agent critique</h3><p>“Interview me first”. Resolve its questions yourself. Strict 10‑minute limit.</p></div>
+<div class="slot"><p class="min">5 min</p><h3>Agent critique</h3><p>“Interview me first”. Resolve its questions yourself. Strict 5‑minute limit.</p></div>
 <div class="slot"><p class="min">10 min</p><h3>Plan + rule</h3><p>Agent drafts PLAN.md, you edit it. Add one rule of your own to AGENTS.md.</p></div>
 </div>
 <p class="prompt" style="font-size:26px">Open Lab1_Spec_Driven_Development.ipynb in Google Colab and run the setup cell</p>
 
 </section>
-</div></div><details class="notes"><summary>Speaker notes</summary><div>Start the lab by minute 30 of the slot, whatever slide you are on. Walk the room. The most common problem is criteria like “search should be fast” with no measure. Push pairs to write the boundary and negative cases; those are what most students skip. If a pair finishes early: swap specs with the next pair and each find one ambiguity in the other’s spec.</div></details><div class="frame"><div class="scale"><section id="debrief">
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Start the lab by minute 35 of the slot, whatever slide you are on. Walk the room. The most common problem is criteria like “search should be fast” with no measure. Push pairs to write the boundary and negative cases; those are what most students skip. If a pair finishes early: swap specs with the next pair and each find one ambiguity in the other’s spec.</div></details><div class="frame"><div class="scale"><section id="debrief">
 <div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
 <p class="eyebrow">Debrief · 10 minutes</p>
 <h2>What changed after the agent’s critique?</h2>

@@ -195,7 +195,7 @@ Your instructor will collect this on paper or a form. Answer on your own; there 
 lab1 = [
     header(1, "Turn a vague request into a spec",
            "**Goal:** the hostel office sent a short, vague email. You will turn it into a **specification** that an AI agent can build from and that you can check. You will write the spec yourself, then use the AI as a *critic*, not as the author.",
-           "| 10 min | Step 1: find the ambiguities (🚫🤖) |\n| 15 min | Step 2: write `docs/SPEC.md` |\n| 10 min | Step 3: let the AI interview you (🤖, strict 10 minutes) |\n| 10 min | Step 4: the AI drafts a plan; you edit it and add a rule to `AGENTS.md` |"),
+           "| 10 min | Step 1: find the ambiguities (🚫🤖) |\n| 15 min | Step 2: write `docs/SPEC.md` |\n| 5 min | Step 3: let the AI interview you (🤖, strict 5 minutes) |\n| 10 min | Step 4: the AI drafts a plan; you edit it and add a rule to `AGENTS.md` |"),
     md(HOW), md(KEYS),
     md("## Setup\nRun the setup cell. It unpacks the project into a folder called `hostel-lost-found` and makes it a git repository, so you can always see what changed."),
     setup_cell("session-1-start.zip", "s1-start"),
@@ -299,7 +299,7 @@ for name, ok in checks.items():
     code('commit("My first spec")'),
     md("""
 ---
-## Step 3 · Let the AI interview you (strict limit: 10 min) 🤖
+## Step 3 · Let the AI interview you (strict limit: 5 min) 🤖
 
 Instead of asking the AI to *write* code, ask it to **find the holes in your spec**. It is good at this, because those holes are exactly where it would otherwise have to guess.
 

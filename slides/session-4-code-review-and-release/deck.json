@@ -1,1 +1,61 @@
-{"v": 5, "createdOnFiles": {"v": 1, "at": "2026-12-07T11:44:51Z"}, "lists": "css", "format": {"v": 1, "shared": ["project/deck.css"]}, "title": "S4 · Code Review and Release Verification for AI-Generated Software", "order": ["cover", "demo", "spec", "risk", "independent", "proof", "gate", "teams", "lab", "debrief", "lifecycle", "next", "exit"], "sections": {"s1": {"description": "Why “all tests pass” is not a release decision", "start": "cover"}, "s2": {"description": "Reviewing with proof, and a release gate that can say HOLD", "start": "independent"}, "s3": {"description": "Lab 4, debrief and the whole lifecycle", "start": "lab"}}, "cover": "cover", "faces": {"space-grotesk": {"family": "Space Grotesk", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"}, "inter": {"family": "Inter", "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"}, "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}}, "designSystems": []}
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-07T11:44:51Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "S4 · Code Review and Release Verification for AI-Generated Software",
+  "order": [
+    "cover",
+    "recap",
+    "demo",
+    "spec",
+    "risk",
+    "independent",
+    "proof",
+    "gate",
+    "teams",
+    "lab",
+    "debrief",
+    "lifecycle",
+    "next",
+    "exit"
+  ],
+  "sections": {
+    "s1": {
+      "description": "Why “all tests pass” is not a release decision",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Reviewing with proof, and a release gate that can say HOLD",
+      "start": "independent"
+    },
+    "s3": {
+      "description": "Lab 4, debrief and the whole lifecycle",
+      "start": "lab"
+    }
+  },
+  "cover": "cover",
+  "faces": {
+    "space-grotesk": {
+      "family": "Space Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

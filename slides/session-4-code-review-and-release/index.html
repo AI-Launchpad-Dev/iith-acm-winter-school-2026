@@ -83,7 +83,19 @@ body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
 <p class="small">Koundinya · 10 December 2026 · 10:45–12:15</p>
 
 </section>
-</div></div><details class="notes"><summary>Speaker notes</summary><div>Last session. We specified, built and repaired. Now a coding agent opens a pull request and says it is ready to release. Our job is to decide, with evidence.</div></details><div class="frame"><div class="scale"><section id="demo">
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Last session. We specified, built and repaired. Now a coding agent opens a pull request and says it is ready to release. Our job is to decide, with evidence.</div></details><div class="frame"><div class="scale"><section id="recap" class="dark">
+<p class="eyebrow">Where we are in the lifecycle</p>
+<h2>One product. Four questions. Session 4 of 4.</h2>
+<div class="timeline">
+<div class="slot" style="background:#1d2c4c;border-color:#3a4a6b"><p class="tag" style="color:#9FB0CC">S1 · Specify ✓</p><h3 style="color:#F7F6F2">Are we building the right thing?</h3><p style="color:#C9D3E6">Output: SPEC.md</p></div>
+<div class="slot" style="background:#1d2c4c;border-color:#3a4a6b"><p class="tag" style="color:#9FB0CC">S2 · Build ✓</p><h3 style="color:#F7F6F2">Can an agent build it, within limits we set?</h3><p style="color:#C9D3E6">Output: a working slice</p></div>
+<div class="slot" style="background:#1d2c4c;border-color:#3a4a6b"><p class="tag" style="color:#9FB0CC">S3 · Repair ✓</p><h3 style="color:#F7F6F2">Does it stay correct when it changes?</h3><p style="color:#C9D3E6">Output: a regression test</p></div>
+<div class="slot" style="background:#1d2c4c;border-color:#F2A93B"><p class="tag" style="color:#F2A93B">S4 · Verify</p><h3 style="color:#F7F6F2">Is there enough evidence to release?</h3><p style="color:#C9D3E6">Output: a release decision</p></div>
+</div>
+<p class="lead">All the tests pass. Is that enough to ship? Today: the release decision.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(3 min) Recap the loop: we specified, built, and protected it with regression tests. The last step before users see it is review and release. Retake the vote from session 1, word for word: the agent finishes the app and all its tests pass; the warden says launch today. Release, hold, or need more evidence? Write the counts next to session 1’s. Don’t discuss the difference yet; come back to it in the debrief, after the lab. Remind them of Knight Capital: an incomplete deployment switched on old code, and no check caught it in time.</div></details><div class="frame"><div class="scale"><section id="demo">
 <div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
 <p class="eyebrow">Demo · 3 minutes</p>
 <h2>Two true statements about the same pull request</h2>
@@ -186,7 +198,7 @@ body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
 </div>
 
 </section>
-</div></div><details class="notes"><summary>Speaker notes</summary><div>About 7 minutes here, then 3 for the lifecycle slide; “What to practise next” is also in the handout, so skip it if short of time. Take a show of hands first: RELEASE or HOLD. Then reveal. The headline is the second card: close silently deletes records instead of marking them closed, which only someone reading the spec catches. Also mention P3, close works on items that were never claimed. Bonus: with “answer in stored”, an empty answer is a substring of every answer, so session 3’s empty-answer bug comes back in the core. The right answer is HOLD, with evidence.</div></details><div class="frame"><div class="scale"><section id="lifecycle" class="dark">
+</div></div><details class="notes"><summary>Speaker notes</summary><div>About 7 minutes here, then 3 for the lifecycle slide; “What to practise next” is also in the handout, so skip it if short of time. Take a show of hands first: RELEASE or HOLD. Then reveal, and compare with the two earlier votes (session 1 and the start of today): how many people changed their answer, and what changed their mind? The headline is the second card: close silently deletes records instead of marking them closed, which only someone reading the spec catches. Also mention P3, close works on items that were never claimed. Bonus: with “answer in stored”, an empty answer is a substring of every answer, so session 3’s empty-answer bug comes back in the core. The right answer is HOLD, with evidence.</div></details><div class="frame"><div class="scale"><section id="lifecycle" class="dark">
 <p class="eyebrow">The whole lifecycle on one slide</p>
 <h2>Four sessions, one method</h2>
 <div class="flow">

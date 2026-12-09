@@ -1,1 +1,60 @@
-{"v": 5, "createdOnFiles": {"v": 1, "at": "2026-12-07T11:42:00Z"}, "lists": "css", "format": {"v": 1, "shared": ["project/deck.css"]}, "title": "S2 · Autonomous Prototyping with Coding Agents", "order": ["cover", "where", "demo", "loop", "dial", "discipline", "redflags", "inspect", "outside", "lab", "board", "exit"], "sections": {"s1": {"description": "From spec to working code: what a coding agent actually does", "start": "cover"}, "s2": {"description": "Staying in control: autonomy, discipline, red flags and inspection", "start": "dial"}, "s3": {"description": "Lab 2, independent checks, debrief and exit ticket", "start": "outside"}}, "cover": "cover", "faces": {"space-grotesk": {"family": "Space Grotesk", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"}, "inter": {"family": "Inter", "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"}, "jetbrains-mono": {"family": "JetBrains Mono", "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"}}, "designSystems": []}
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-07T11:42:00Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "S2 · Autonomous Prototyping with Coding Agents",
+  "order": [
+    "cover",
+    "recap",
+    "where",
+    "demo",
+    "loop",
+    "dial",
+    "discipline",
+    "redflags",
+    "inspect",
+    "outside",
+    "lab",
+    "board",
+    "exit"
+  ],
+  "sections": {
+    "s1": {
+      "description": "From spec to working code: what a coding agent actually does",
+      "start": "cover"
+    },
+    "s2": {
+      "description": "Staying in control: autonomy, discipline, red flags and inspection",
+      "start": "dial"
+    },
+    "s3": {
+      "description": "Lab 2, independent checks, debrief and exit ticket",
+      "start": "outside"
+    }
+  },
+  "cover": "cover",
+  "faces": {
+    "space-grotesk": {
+      "family": "Space Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}
