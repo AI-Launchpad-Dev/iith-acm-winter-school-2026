@@ -6,16 +6,17 @@ Running thread on every deck: a small lifecycle strip **SPECIFY → BUILD → RE
 ---
 # Deck 1: Specification-Driven Development with AI Coding Agents (9 Dec, 14:00)
 
-**New S1 timing:** about 15 min lifecycle block (slides 1–8) + 20 min spec concepts + 40 min lab + 10 debrief + 5 exit ticket.
+**New S1 timing:** about 17 min lifecycle block (slides 1–9) + 18 min spec concepts + 40 min lab + 10 debrief + 5 exit ticket.
 
-**Lifecycle block (why the sessions come in this order)**
+**Lifecycle block (what the SDLC is, and why the sessions come in this order)**
 - **Cover + "You are a forward deployed engineer"** (1.5 min)
 - **An assignment is not a product** (2 min) · Assignment: "Implement binary search; pass these 10 tests" vs Product: "Our hostel needs a lost-and-found app" · Pairs list 3 questions for the warden (60 s).
-- **Four ways working software still fails** (3 min) · Mon: search for "iphone" misses "iPhone 13" (spec) · Tue: agent adds login + photo upload nobody asked for (bounded build) · Wed: a search fix stops reports saving location (regression) · Thu: works on the laptop, crashes on the office PC (release verification) · Ask: which practice would have prevented it or caught it early?
-- **The SDLC loop** (3 min) · Requirements → Design + Build → Test → Review + Release → Operate + Learn (beyond this workshop) ↺ · Real example: Knight Capital, 1 Aug 2012 (US SEC): a release reached 7 of 8 servers; old code ran on the 8th; about 45 min of unintended orders; losses over $460M.
-- **Finding a mistake late means more rework, and more harm** (1.5 min) · Same missing rule at spec time (₹), building (₹₹), testing (₹₹₹), after release (₹₹₹₹ + trust). An illustration, not a law.
-- **AI speeds up writing code. The rest of the loop is still yours.** (1.5 min)
-- **One product. Four questions. Four sessions.** (2.5 min) · S1 right thing? · S2 build within limits? · S3 stays correct? · S4 enough evidence? · The rule (you own the spec, the evidence and the decision) · Vote: all tests pass, warden says launch today: release, hold or need more evidence? (retaken in S4).
+- **Four ways working software still fails** (2.5 min) · Mon: search for "iphone" misses "iPhone 13" · Tue: agent adds login + photo upload nobody asked for · Wed: a search fix stops reports saving location · Thu: works on the laptop, crashes on the office PC · Ask: which practice would have prevented it or caught it early?
+- **What is the SDLC? The stages every piece of software goes through** (3 min) · Definition · 6 cards, each with a Lost & Found example: Requirements, Design, Implementation, Testing, Deployment, Maintenance · It is a cycle; Waterfall vs Agile in one line.
+- **Why Specify → Build → Repair → Verify?** (3 min) · Specify = Requirements · Build = Design + Implementation · Repair = Testing + Maintenance · Verify = Testing + Deployment · each with "skip it and…" tied to the Mon–Thu stories · Each step needs the one before it: SPEC.md → working code → regression tests → release decision.
+- **Finding a mistake late means more rework, and more harm** (2 min) · Same missing rule at spec time (₹), building (₹₹), testing (₹₹₹), after release (₹₹₹₹ + trust) · Real example: Knight Capital, 1 Aug 2012 (US SEC): a release reached 7 of 8 servers; old code ran on the 8th; about 45 min of unintended orders; losses over $460M.
+- **AI speeds up writing code. The rest of the loop is still yours.** (1 min)
+- **One product. Four questions. Four sessions.** (2 min) · The rule (you own the spec, the evidence and the decision) · Vote: all tests pass, warden says launch today: release, hold or need more evidence? (retaken in S4).
 
 S2–S4 each open with a 2–3 min **recap** slide: the same four-question map, the current session highlighted. S4's recap retakes the release vote; S4's debrief compares the votes.
 
