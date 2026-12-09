@@ -1,0 +1,20 @@
+<section id="flow" style="gap:30px">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
+<p class="eyebrow">New idea: how a change reaches users</p>
+<h2>Branch → pull request → review → merge → release</h2>
+<div class="flow">
+<div class="node"><p class="tag">Branch</p><h3>Work apart</h3><p>An independent line of changes, for one piece of work.</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">Pull request</p><h3>Ask to merge</h3><p>“Here is my change, and why.” Others can see the diff.</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">Review + checks</p><h3>Is it right?</h3><p>People read it; tests and lint run on it.</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">Merge → Release</p><h3>Ship it</h3><p>Join the main code; then publish a version users can install.</p></div>
+</div>
+<div class="rows" style="gap:12px">
+<div class="row" style="grid-template-columns:240px 1fr;padding:16px 28px"><p class="k">Code review</p><p>Someone other than the author reads the change and checks it against the spec.</p></div>
+<div class="row" style="grid-template-columns:240px 1fr;padding:16px 28px"><p class="k">Lint</p><p>A tool that scans code for common mistakes and risky patterns, without running it.</p></div>
+</div>
+<p class="lead" style="font-size:30px">SDLC stages today: <b>Testing + Deployment</b>. Today’s change: an agent’s pull request that adds <b>close</b>.</p>
+<aside>(3 min) In a team, nobody edits the main code directly. You make a branch, commit your change there, and open a pull request: a request to merge, with a description and the diff for others to read. Before merging, two kinds of checks happen: people review it (does it do what the spec says, is it safe?), and automated checks run (tests, lint). Merging joins it into the main code; releasing makes a new version available; deploying installs it where users run it (here, the hostel office PC). These are separate steps: merging does not always mean releasing. Today the author of the pull request is an AI agent, and you are the reviewer who decides: RELEASE or HOLD.</aside>
+</section>

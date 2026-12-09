@@ -166,12 +166,31 @@ def toolbox(*names: str) -> dict:
 
 
 
+SDLC = {
+    1: ("**Specify** = the *Requirements* stage", "Requirements"),
+    2: ("**Build** = the *Design + Implementation* stages", "Design + Implementation"),
+    3: ("**Repair** = the *Testing + Maintenance* stages (fixing a bug reported after a change)", "Testing + Maintenance"),
+    4: ("**Verify** = the *Testing + Deployment* stages (the go / no-go release decision)", "Testing + Deployment"),
+}
+WORDS = {
+    1: "**Requirement**: something the software must do. **Specification (spec)**: the written, checkable list of requirements. **Acceptance criterion**: one testable promise in the spec (*Given … when … then …*). **Non-goal**: something we deliberately will not build.",
+    2: "**Prototype**: an early, working version that tests whether the spec is right. **Vertical slice**: one feature working through every layer, end to end. **Commit**: a saved checkpoint of your code. **Diff**: exactly which lines changed.",
+    3: "**Unit test**: a small function that checks one piece of code (*arrange → act → assert*). **Test suite**: all the tests; *green* = all pass. **Regression**: something that used to work breaks after a change. **Merge**: bring another branch's changes into yours.",
+    4: "**Branch**: a separate line of changes. **Pull request (PR)**: a request to merge a branch, with a description and a diff. **Code review**: someone other than the author checks the change against the spec. **Lint**: a tool that scans code for common mistakes without running it. **Release gate**: the checks that must pass before release.",
+}
+
+
 def header(n: int, title: str, goal: str, plan_rows: str) -> dict:
+    stage = SDLC[n][0]
     return md(f"""
 # Lab {n}: {title}
 **ACM India Winter School 2026 · IIT Hyderabad · Agentic AI for software engineering**
 
 {goal}
+
+> 🔄 **Where this lab sits in the SDLC** (the Software Development Life Cycle: Requirements → Design → Implementation → Testing → Deployment → Maintenance): Specify → Build → Repair → Verify. Today: {stage}.
+>
+> 📖 **New words:** {WORDS[n]}
 
 | Time | Step |
 |---|---|
@@ -853,12 +872,12 @@ Fill in the checklist, then decide. **Cite your evidence**: commands, outputs, f
 
 ---
 ## The whole lifecycle
-| Lab | Skill | Your evidence |
-|---|---|---|
-| 1 | **Specify** | `docs/SPEC.md` with testable criteria |
-| 2 | **Build** | a working slice that passes independent checks |
-| 3 | **Repair** | a regression test that was red, then green |
-| 4 | **Verify** | a release gate and a decision you can defend |
+| Lab | Skill | SDLC stages | Your evidence |
+|---|---|---|---|
+| 1 | **Specify** | Requirements | `docs/SPEC.md` with testable criteria |
+| 2 | **Build** | Design + Implementation | a working slice that passes independent checks |
+| 3 | **Repair** | Testing + Maintenance | a regression test that was red, then green |
+| 4 | **Verify** | Testing + Deployment | a release gate and a decision you can defend |
 
 **You own the spec, the evidence and the decision.**
 """),

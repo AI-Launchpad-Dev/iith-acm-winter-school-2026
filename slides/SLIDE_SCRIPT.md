@@ -40,6 +40,9 @@ S2–S4 each open with a 2–3 min **recap** slide: the same four-question map, 
 ---
 # Deck 2: Autonomous Prototyping with Coding Agents (9 Dec, 15:45)
 
+**v3 additions (9 Dec):** recap slide (2 min, "SDLC stages today: Design + Implementation"); **Prototype and vertical slice** (2 min: build one feature all the way through, not everything halfway); **Git in three minutes** (3 min: edit → status/diff → pytest → commit; restore; branch/merge). The agent-loop slide is cut. Lab slide: tick USE_FALLBACK in the notebook.
+
+
 1. **Autonomous Prototyping with Coding Agents** · Session 2 of 4 · lifecycle strip: BUILD
 2. **Where we are** · You have a spec and a plan. Now the agent builds, and you stay in control.
 3. **Demo: autocomplete vs agent** · Autocomplete finishes your line; an agent finishes your **task**: it reads files, edits several of them, runs commands and reads the errors · *Notes:* 60-second demo of each.
@@ -55,6 +58,9 @@ S2–S4 each open with a 2–3 min **recap** slide: the same four-question map, 
 
 ---
 # Deck 3: Regression Testing and Agent-Assisted Debugging (10 Dec, 09:00)
+
+**v3 additions (9 Dec):** recap slide ("SDLC stages today: Testing + Maintenance"); **How does software check itself?** (3 min: one pytest test as arrange → act → assert; unit vs acceptance vs regression).
+
 
 1. **Regression Testing and Agent-Assisted Debugging** · Session 3 of 4 · lifecycle strip: REPAIR
 2. **Yesterday's failure board** · the photo from session 2 · *Notes:* "today we turn these into a method."
@@ -72,6 +78,9 @@ S2–S4 each open with a 2–3 min **recap** slide: the same four-question map, 
 
 ---
 # Deck 4: Code Review and Release Verification for AI-Generated Software (10 Dec, 10:45)
+
+**v3 additions (9 Dec):** recap slide with the release re-vote ("SDLC stages today: Testing + Deployment"); **Branch → pull request → review → merge → release** (3 min; defines code review and lint). Company-scale slide out of the running order. Closing lifecycle slide labels each session with its SDLC stages.
+
 
 1. **Code Review and Release Verification for AI-Generated Software** · Session 4 of 4 · lifecycle strip: VERIFY
 2. **Demo: "All 23 tests pass ✅ Ready to merge"** · Show the PR summary, then show it letting a stranger claim the umbrella · *Notes:* both statements are true at the same time. How?

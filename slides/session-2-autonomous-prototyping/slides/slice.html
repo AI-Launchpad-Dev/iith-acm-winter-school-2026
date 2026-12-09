@@ -1,0 +1,13 @@
+<section id="slice">
+<div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">New idea: prototype and vertical slice</p>
+<h2>Build one thing all the way through, not everything halfway</h2>
+<p class="lead" style="font-size:32px">A <b>prototype</b> is an early, working version that tests whether the spec is right. A <b>vertical slice</b> is one feature working through every layer.</p>
+<div class="pair">
+<div class="good"><p class="label">Vertical slice ✓</p><p><b>report</b> and <b>search</b> work end to end: command → checks → saved to JSON → found again.</p><p class="small" style="color:#163D24;margin-top:10px">You can demo it to the warden today.</p></div>
+<p class="arrow">vs</p>
+<div class="bad"><p class="label">Horizontal layers ✗</p><p>All five commands started, the storage half‑written, nothing works from start to finish.</p><p class="small" style="color:#5A1A20;margin-top:10px">Lots of code, nothing to show, nothing to test.</p></div>
+</div>
+<p class="lead" style="font-size:30px">SDLC stages today: <b>Design + Implementation</b>. The agent writes code; the slice shows early whether the spec was right.</p>
+<aside>(2 min) Most assignments are built bottom‑up: write all the functions, then hope they fit together. Real teams build a thin vertical slice first: one feature that goes through every layer, from the command the user types to the data saved on disk and back. Why? Because you can show it to the client, test it end to end, and learn early if the spec was wrong. With an agent this matters even more: an agent asked to “build the app” will happily start everything and finish nothing. Today’s slice is report + search.</aside>
+</section>

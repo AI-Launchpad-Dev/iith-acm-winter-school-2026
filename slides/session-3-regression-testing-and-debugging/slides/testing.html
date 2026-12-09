@@ -1,0 +1,23 @@
+<section id="testing" style="gap:28px">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">New idea: automated tests</p>
+<h2>How does software check itself?</h2>
+<div class="cards two" style="gap:28px">
+<div class="card" style="padding:30px"><p class="tag">One test, three parts</p>
+<p class="code" style="font-size:24px;line-height:1.5;white-space:pre">def test_search_finds_reported_item(store, report):
+    # Arrange: set up the situation
+    report(title="Blue bottle")
+    # Act: do the thing
+    results = core.search_items(store, "bottle")
+    # Assert: is actual what we expected?
+    assert results[0]["title"] == "Blue bottle"</p>
+<p style="font-size:24px"><span class="code">pytest</span> runs every test: <b style="color:#1E6B3A">green</b> = passed, <b style="color:#B4232F">red</b> = failed.</p></div>
+<div class="rows" style="gap:14px">
+<div class="row" style="grid-template-columns:200px 1fr;padding:18px 26px"><p class="k">Unit test</p><p style="font-size:26px">Checks one small piece of behaviour, like the one on the left. Fast; you write many.</p></div>
+<div class="row" style="grid-template-columns:200px 1fr;padding:18px 26px"><p class="k">Acceptance</p><p style="font-size:26px">Checks a promise in the spec, the way a user would see it.</p></div>
+<div class="row" style="grid-template-columns:200px 1fr;padding:18px 26px"><p class="k">Regression</p><p style="font-size:26px">Something that <b>used to work</b> breaks after a change. A regression test catches that same break if it ever comes back.</p></div>
+</div>
+</div>
+<p class="lead" style="font-size:30px">SDLC stages today: <b>Testing + Maintenance</b>, fixing a bug reported after a change.</p>
+<aside>(3 min) Walk the test on the left line by line: arrange the situation, act, then assert that what you expected is what actually happened. pytest finds every function whose name starts with test_ and runs it: green means passed, red means failed. Then the three kinds on the right. A unit test checks one piece. An acceptance check tests a promise from the spec, like AC8. A regression is not just any bug: it is something that used to work and broke after a change, for example a fix to claims that quietly breaks search. A regression test is written so that, if this exact break comes back, a test goes red. The set of all tests is called the test suite, and “the suite is green” means all of them passed.</aside>
+</section>

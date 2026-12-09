@@ -83,7 +83,7 @@ body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
 <p class="small">Koundinya · 10 December 2026 · 09:00–10:30</p>
 
 </section>
-</div></div><details class="notes"><summary>Speaker notes</summary><div>Session 3 of 4. Yesterday we specified and built. Today a bug report arrives from the hostel office, and we repair the app with an agent, using tests as evidence.</div></details><div class="frame"><div class="scale"><section id="recap" class="dark">
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Session 3 of 4. Yesterday we specified and built. Today a bug report arrives from the hostel office, and we repair the app with an agent, using tests as evidence. Timing: recap 2 and failure board 2 (the hook), demo 2, automated tests 3, regression 1, meaningful tests 3, gaming 2, rule 1, debugging loop 3, hypotheses 3 (about 25 min), then the 45-minute lab. If you are behind, shorten gaming and rule.</div></details><div class="frame"><div class="scale"><section id="recap" class="dark">
 <p class="eyebrow">Where we are in the lifecycle</p>
 <h2>One product. Four questions. Session 3 of 4.</h2>
 <div class="timeline">
@@ -92,6 +92,7 @@ body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
 <div class="slot" style="background:#1d2c4c;border-color:#F2A93B"><p class="tag" style="color:#F2A93B">S3 · Repair</p><h3 style="color:#F7F6F2">Does it stay correct when it changes?</h3><p style="color:#C9D3E6">Output: a regression test</p></div>
 <div class="slot" style="background:#1d2c4c;border-color:#3a4a6b"><p class="tag" style="color:#9FB0CC">S4 · Verify</p><h3 style="color:#F7F6F2">Is there enough evidence to release?</h3><p style="color:#C9D3E6">Output: a release decision</p></div>
 </div>
+<p class="small" style="color:#F2A93B">SDLC stages today: Testing + Maintenance</p>
 <p class="lead">Yesterday we built a working slice, or picked up the checkpoint. Today: someone changes the code. How do we know it still works?</p>
 
 </section>
@@ -118,7 +119,30 @@ body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
 <p class="lead">This exact change is waiting for you in today’s lab.</p>
 
 </section>
-</div></div><details class="notes"><summary>Speaker notes</summary><div>Show the symptom only: on feature/unclaimed-report, a claim goes through for someone who doesn’t know the answer. Don’t show the code or say how. Finding the cause is the lab. Ask: how would you have caught this before the warden did? Keep the cause hidden; the lab is built around it.</div></details><div class="frame"><div class="scale"><section id="promise" class="accent" style="justify-content:center">
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Show the symptom only: on feature/unclaimed-report, a claim goes through for someone who doesn’t know the answer. Don’t show the code or say how. Finding the cause is the lab. Ask: how would you have caught this before the warden did? Keep the cause hidden; the lab is built around it.</div></details><div class="frame"><div class="scale"><section id="testing" style="gap:28px">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">New idea: automated tests</p>
+<h2>How does software check itself?</h2>
+<div class="cards two" style="gap:28px">
+<div class="card" style="padding:30px"><p class="tag">One test, three parts</p>
+<p class="code" style="font-size:24px;line-height:1.5;white-space:pre">def test_search_finds_reported_item(store, report):
+    # Arrange: set up the situation
+    report(title="Blue bottle")
+    # Act: do the thing
+    results = core.search_items(store, "bottle")
+    # Assert: is actual what we expected?
+    assert results[0]["title"] == "Blue bottle"</p>
+<p style="font-size:24px"><span class="code">pytest</span> runs every test: <b style="color:#1E6B3A">green</b> = passed, <b style="color:#B4232F">red</b> = failed.</p></div>
+<div class="rows" style="gap:14px">
+<div class="row" style="grid-template-columns:200px 1fr;padding:18px 26px"><p class="k">Unit test</p><p style="font-size:26px">Checks one small piece of behaviour, like the one on the left. Fast; you write many.</p></div>
+<div class="row" style="grid-template-columns:200px 1fr;padding:18px 26px"><p class="k">Acceptance</p><p style="font-size:26px">Checks a promise in the spec, the way a user would see it.</p></div>
+<div class="row" style="grid-template-columns:200px 1fr;padding:18px 26px"><p class="k">Regression</p><p style="font-size:26px">Something that <b>used to work</b> breaks after a change. A regression test catches that same break if it ever comes back.</p></div>
+</div>
+</div>
+<p class="lead" style="font-size:30px">SDLC stages today: <b>Testing + Maintenance</b>, fixing a bug reported after a change.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(3 min) Walk the test on the left line by line: arrange the situation, act, then assert that what you expected is what actually happened. pytest finds every function whose name starts with test_ and runs it: green means passed, red means failed. Then the three kinds on the right. A unit test checks one piece. An acceptance check tests a promise from the spec, like AC8. A regression is not just any bug: it is something that used to work and broke after a change, for example a fix to claims that quietly breaks search. A regression test is written so that, if this exact break comes back, a test goes red. The set of all tests is called the test suite, and “the suite is green” means all of them passed.</div></details><div class="frame"><div class="scale"><section id="promise" class="accent" style="justify-content:center">
 <p class="eyebrow" style="color:#13203A">Regression</p>
 <p class="big" style="color:#13203A">A regression is a broken promise. A test is a promise that checks itself.</p>
 <p class="lead" style="color:#13203A">Each acceptance criterion from session 1 becomes at least one test.</p>

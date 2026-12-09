@@ -83,7 +83,7 @@ body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
 <p class="small">Koundinya · 10 December 2026 · 10:45–12:15</p>
 
 </section>
-</div></div><details class="notes"><summary>Speaker notes</summary><div>Last session. We specified, built and repaired. Now a coding agent opens a pull request and says it is ready to release. Our job is to decide, with evidence.</div></details><div class="frame"><div class="scale"><section id="recap" class="dark">
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Last session. We specified, built and repaired. Now a coding agent opens a pull request and says it is ready to release. Our job is to decide, with evidence. Timing: recap and vote 3, demo 2, how a change reaches users 3, code review 1, where to look 3, independent verification 3, proof 3, gate 4 (about 25 min; the company-scale slide was taken out of the running order), then the 45-minute lab.</div></details><div class="frame"><div class="scale"><section id="recap" class="dark">
 <p class="eyebrow">Where we are in the lifecycle</p>
 <h2>One product. Four questions. Session 4 of 4.</h2>
 <div class="timeline">
@@ -92,6 +92,7 @@ body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
 <div class="slot" style="background:#1d2c4c;border-color:#3a4a6b"><p class="tag" style="color:#9FB0CC">S3 · Repair ✓</p><h3 style="color:#F7F6F2">Does it stay correct when it changes?</h3><p style="color:#C9D3E6">Output: a regression test</p></div>
 <div class="slot" style="background:#1d2c4c;border-color:#F2A93B"><p class="tag" style="color:#F2A93B">S4 · Verify</p><h3 style="color:#F7F6F2">Is there enough evidence to release?</h3><p style="color:#C9D3E6">Output: a release decision</p></div>
 </div>
+<p class="small" style="color:#F2A93B">SDLC stages today: Testing + Deployment</p>
 <p class="lead">All the tests pass. Is that enough to ship? Today: the release decision.</p>
 
 </section>
@@ -106,7 +107,27 @@ body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
 <p class="lead">How can both be true at the same time?</p>
 
 </section>
-</div></div><details class="notes"><summary>Speaker notes</summary><div>On pr/close-claims, run pytest (23 passed), then report an umbrella with the answer “blue with a wooden handle” and claim it with just “blue”. Let students answer the question; the answer is that the tests don’t check what the spec promises. Don’t reveal the other defects yet: finding them is the lab.</div></details><div class="frame"><div class="scale"><section id="spec" class="accent" style="justify-content:center">
+</div></div><details class="notes"><summary>Speaker notes</summary><div>On pr/close-claims, run pytest (23 passed), then report an umbrella with the answer “blue with a wooden handle” and claim it with just “blue”. Let students answer the question; the answer is that the tests don’t check what the spec promises. Don’t reveal the other defects yet: finding them is the lab.</div></details><div class="frame"><div class="scale"><section id="flow" style="gap:30px">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
+<p class="eyebrow">New idea: how a change reaches users</p>
+<h2>Branch → pull request → review → merge → release</h2>
+<div class="flow">
+<div class="node"><p class="tag">Branch</p><h3>Work apart</h3><p>An independent line of changes, for one piece of work.</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">Pull request</p><h3>Ask to merge</h3><p>“Here is my change, and why.” Others can see the diff.</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">Review + checks</p><h3>Is it right?</h3><p>People read it; tests and lint run on it.</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">Merge → Release</p><h3>Ship it</h3><p>Join the main code; then publish a version users can install.</p></div>
+</div>
+<div class="rows" style="gap:12px">
+<div class="row" style="grid-template-columns:240px 1fr;padding:16px 28px"><p class="k">Code review</p><p>Someone other than the author reads the change and checks it against the spec.</p></div>
+<div class="row" style="grid-template-columns:240px 1fr;padding:16px 28px"><p class="k">Lint</p><p>A tool that scans code for common mistakes and risky patterns, without running it.</p></div>
+</div>
+<p class="lead" style="font-size:30px">SDLC stages today: <b>Testing + Deployment</b>. Today’s change: an agent’s pull request that adds <b>close</b>.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(3 min) In a team, nobody edits the main code directly. You make a branch, commit your change there, and open a pull request: a request to merge, with a description and the diff for others to read. Before merging, two kinds of checks happen: people review it (does it do what the spec says, is it safe?), and automated checks run (tests, lint). Merging joins it into the main code; releasing makes a new version available; deploying installs it where users run it (here, the hostel office PC). These are separate steps: merging does not always mean releasing. Today the author of the pull request is an AI agent, and you are the reviewer who decides: RELEASE or HOLD.</div></details><div class="frame"><div class="scale"><section id="spec" class="accent" style="justify-content:center">
 <p class="eyebrow" style="color:#13203A">Code review</p>
 <p class="big" style="color:#13203A">Review against the spec, not the summary.</p>
 <p class="lead" style="color:#13203A">For every change, ask: which spec line does it satisfy, and which does it break?</p>
@@ -163,19 +184,7 @@ body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
 </div>
 
 </section>
-</div></div><details class="notes"><summary>Speaker notes</summary><div>Point out CANNOT VERIFY: a missing tool or folder must never count as a pass. Even RELEASE-READY only covers the automated part; the human checks are in docs/RELEASE_CHECKLIST.md.</div></details><div class="frame"><div class="scale"><section id="teams" class="dark">
-<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
-<p class="eyebrow">At company scale</p>
-<h2>What real teams add to the gate</h2>
-<div class="cards four">
-<div class="card"><h3>Type checks</h3><p>Catch whole classes of mistakes before review.</p></div>
-<div class="card"><h3>Dependency checks</h3><p>Known vulnerabilities, and that each package is real and the one you meant.</p></div>
-<div class="card"><h3>Versions + changelog</h3><p>What changed, for whom.</p></div>
-<div class="card"><h3>CI on every PR</h3><p>The gate runs whether anyone remembers or not.</p></div>
-</div>
-
-</section>
-</div></div><details class="notes"><summary>Speaker notes</summary><div>Keep this short. Niyati’s governance session covers the same idea at organisation scale; point back to it. “Packages that don’t exist” refers to agents inventing dependency names.</div></details><div class="frame"><div class="scale"><section id="lab">
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Point out CANNOT VERIFY: a missing tool or folder must never count as a pass. Even RELEASE-READY only covers the automated part; the human checks are in docs/RELEASE_CHECKLIST.md.</div></details><div class="frame"><div class="scale"><section id="lab">
 <div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
 <p class="eyebrow">Lab 4 · 45 minutes · pairs</p>
 <h2>Release or hold the close‑claims pull request</h2>
@@ -200,15 +209,15 @@ body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
 </section>
 </div></div><details class="notes"><summary>Speaker notes</summary><div>About 7 minutes here, then 3 for the lifecycle slide; “What to practise next” is also in the handout, so skip it if short of time. Take a show of hands first: RELEASE or HOLD. Then reveal, and compare with the two earlier votes (session 1 and the start of today): how many people changed their answer, and what changed their mind? The headline is the second card: close silently deletes records instead of marking them closed, which only someone reading the spec catches. Also mention P3, close works on items that were never claimed. Bonus: with “answer in stored”, an empty answer is a substring of every answer, so session 3’s empty-answer bug comes back in the core. The right answer is HOLD, with evidence.</div></details><div class="frame"><div class="scale"><section id="lifecycle" class="dark">
 <p class="eyebrow">The whole lifecycle on one slide</p>
-<h2>Four sessions, one method</h2>
+<h2>Four sessions, one trip round the SDLC</h2>
 <div class="flow">
-<div class="node"><p class="tag">S1</p><h3>Specify</h3><p>SPEC.md</p></div>
+<div class="node" style="background:#1C2B4A;border-color:#2F4068"><p class="tag" style="color:#F2A93B">S1 · Requirements</p><h3>Specify</h3><p>SPEC.md</p></div>
 <p class="to">→</p>
-<div class="node"><p class="tag">S2</p><h3>Build</h3><p>A vertical slice</p></div>
+<div class="node" style="background:#1C2B4A;border-color:#2F4068"><p class="tag" style="color:#F2A93B">S2 · Design + Implementation</p><h3>Build</h3><p>A vertical slice</p></div>
 <p class="to">→</p>
-<div class="node"><p class="tag">S3</p><h3>Repair</h3><p>A regression test</p></div>
+<div class="node" style="background:#1C2B4A;border-color:#2F4068"><p class="tag" style="color:#F2A93B">S3 · Testing + Maintenance</p><h3>Repair</h3><p>A regression test</p></div>
 <p class="to">→</p>
-<div class="node"><p class="tag">S4</p><h3>Verify</h3><p>A release gate</p></div>
+<div class="node" style="background:#1C2B4A;border-color:#2F4068"><p class="tag" style="color:#F2A93B">S4 · Testing + Deployment</p><h3>Verify</h3><p>A release gate</p></div>
 </div>
 <p class="big" style="font-size:56px">You own the spec, the evidence and the decision.</p>
 

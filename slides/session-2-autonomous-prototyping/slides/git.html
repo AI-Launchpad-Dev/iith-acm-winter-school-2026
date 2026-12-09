@@ -1,0 +1,20 @@
+<section id="git" style="gap:30px">
+<div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">New tool: Git in three minutes</p>
+<h2>How engineers keep control of code changes</h2>
+<div class="flow">
+<div class="node"><p class="tag">Edit</p><h3>Files change</h3><p>You, or the agent, edit the code.</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">git status · git diff</p><h3>See what changed</h3><p>Which files, and exactly which lines.</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">pytest</p><h3>Check it</h3><p>Run the tests yourself.</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">git commit</p><h3>Save a checkpoint</h3><p>A named snapshot you can return to.</p></div>
+</div>
+<div class="rows" style="gap:12px">
+<div class="row" style="padding:16px 28px"><p class="k">git restore</p><p>Throw away unwanted edits to a file and get the last saved version back. Look at the diff first.</p></div>
+<div class="row" style="padding:16px 28px"><p class="k">branch · merge</p><p>Work on a separate line of changes, then bring it back. You will meet these in sessions 3 and 4.</p></div>
+</div>
+<p class="small">In the notebook: <span class="code">run("git diff")</span> shows changes, <span class="code">commit("message")</span> saves a checkpoint of every changed file (it runs <span class="code">git add -A</span> and <span class="code">git commit</span> for you).</p>
+<aside>(3 min) Many of you have used Git only to clone or submit. Today it is your safety net. Example: the agent was asked to change report, but its diff also touches search. git status shows two files changed; git diff shows the exact lines; you run the tests; if it is wrong, git restore throws away those edits and gives you back the last saved version of the file (new files the agent created stay, so check git status). That is why we commit after every green step: each commit is a checkpoint you can return to. A branch is a separate line of work; a merge brings it back. In the notebook the helpers wrap these: run("git diff") and commit("message").</aside>
+</section>

@@ -83,7 +83,7 @@ body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
 <p class="small">Koundinya · 9 December 2026 · 15:45–17:15</p>
 
 </section>
-</div></div><details class="notes"><summary>Speaker notes</summary><div>Session 2 of 4. In session 1 we wrote the spec. Now the agent builds, and the students stay in charge of what it does.</div></details><div class="frame"><div class="scale"><section id="recap" class="dark">
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Session 2 of 4. In session 1 we wrote the spec. Now the agent builds, and the students stay in charge of what it does. Timing: recap 2, where 1, prototype + vertical slice 2, Git 3, demo 2, autonomy dial 3, discipline 3, red flags 3, inspect 3, outside 2 (25 min of concepts; the agent-loop slide was cut to make room), then the 45-minute lab.</div></details><div class="frame"><div class="scale"><section id="recap" class="dark">
 <p class="eyebrow">Where we are in the lifecycle</p>
 <h2>One product. Four questions. Session 2 of 4.</h2>
 <div class="timeline">
@@ -92,6 +92,7 @@ body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
 <div class="slot" style="background:#1d2c4c;border-color:#3a4a6b"><p class="tag" style="color:#9FB0CC">S3 · Repair</p><h3 style="color:#F7F6F2">Does it stay correct when it changes?</h3><p style="color:#C9D3E6">Output: a regression test</p></div>
 <div class="slot" style="background:#1d2c4c;border-color:#3a4a6b"><p class="tag" style="color:#9FB0CC">S4 · Verify</p><h3 style="color:#F7F6F2">Is there enough evidence to release?</h3><p style="color:#C9D3E6">Output: a release decision</p></div>
 </div>
+<p class="small" style="color:#F2A93B">SDLC stages today: Design + Implementation</p>
 <p class="lead">Last session we wrote down what to build. Today: how do we let an agent build it without losing control?</p>
 
 </section>
@@ -107,7 +108,40 @@ body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
 <p class="lead">The rule still holds: the agent helps implement; <b>you</b> decide what is done.</p>
 
 </section>
-</div></div><details class="notes"><summary>Speaker notes</summary><div>Everyone starts today from the same reference spec on the s2-start branch, so pairs who struggled in session 1 aren’t behind. Their own spec from session 1 has the same structure.</div></details><div class="frame"><div class="scale"><section id="demo">
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Everyone starts today from the same reference spec on the s2-start branch, so pairs who struggled in session 1 aren’t behind. Their own spec from session 1 has the same structure.</div></details><div class="frame"><div class="scale"><section id="slice">
+<div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">New idea: prototype and vertical slice</p>
+<h2>Build one thing all the way through, not everything halfway</h2>
+<p class="lead" style="font-size:32px">A <b>prototype</b> is an early, working version that tests whether the spec is right. A <b>vertical slice</b> is one feature working through every layer.</p>
+<div class="pair">
+<div class="good"><p class="label">Vertical slice ✓</p><p><b>report</b> and <b>search</b> work end to end: command → checks → saved to JSON → found again.</p><p class="small" style="color:#163D24;margin-top:10px">You can demo it to the warden today.</p></div>
+<p class="arrow">vs</p>
+<div class="bad"><p class="label">Horizontal layers ✗</p><p>All five commands started, the storage half‑written, nothing works from start to finish.</p><p class="small" style="color:#5A1A20;margin-top:10px">Lots of code, nothing to show, nothing to test.</p></div>
+</div>
+<p class="lead" style="font-size:30px">SDLC stages today: <b>Design + Implementation</b>. The agent writes code; the slice shows early whether the spec was right.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(2 min) Most assignments are built bottom‑up: write all the functions, then hope they fit together. Real teams build a thin vertical slice first: one feature that goes through every layer, from the command the user types to the data saved on disk and back. Why? Because you can show it to the client, test it end to end, and learn early if the spec was wrong. With an agent this matters even more: an agent asked to “build the app” will happily start everything and finish nothing. Today’s slice is report + search.</div></details><div class="frame"><div class="scale"><section id="git" style="gap:30px">
+<div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">New tool: Git in three minutes</p>
+<h2>How engineers keep control of code changes</h2>
+<div class="flow">
+<div class="node"><p class="tag">Edit</p><h3>Files change</h3><p>You, or the agent, edit the code.</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">git status · git diff</p><h3>See what changed</h3><p>Which files, and exactly which lines.</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">pytest</p><h3>Check it</h3><p>Run the tests yourself.</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">git commit</p><h3>Save a checkpoint</h3><p>A named snapshot you can return to.</p></div>
+</div>
+<div class="rows" style="gap:12px">
+<div class="row" style="padding:16px 28px"><p class="k">git restore</p><p>Throw away unwanted edits to a file and get the last saved version back. Look at the diff first.</p></div>
+<div class="row" style="padding:16px 28px"><p class="k">branch · merge</p><p>Work on a separate line of changes, then bring it back. You will meet these in sessions 3 and 4.</p></div>
+</div>
+<p class="small">In the notebook: <span class="code">run("git diff")</span> shows changes, <span class="code">commit("message")</span> saves a checkpoint of every changed file (it runs <span class="code">git add -A</span> and <span class="code">git commit</span> for you).</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(3 min) Many of you have used Git only to clone or submit. Today it is your safety net. Example: the agent was asked to change report, but its diff also touches search. git status shows two files changed; git diff shows the exact lines; you run the tests; if it is wrong, git restore throws away those edits and gives you back the last saved version of the file (new files the agent created stay, so check git status). That is why we commit after every green step: each commit is a checkpoint you can return to. A branch is a separate line of work; a merge brings it back. In the notebook the helpers wrap these: run("git diff") and commit("message").</div></details><div class="frame"><div class="scale"><section id="demo">
 <div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
 <p class="eyebrow">Demo · 2 minutes</p>
 <h2>Autocomplete finishes your line. An agent takes on your whole task.</h2>
@@ -118,23 +152,7 @@ body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
 <p class="lead">More power per prompt means more to check per prompt.</p>
 
 </section>
-</div></div><details class="notes"><summary>Speaker notes</summary><div>Show 60 seconds of each, ideally on the hostel app: an autocomplete suggestion inside core.py, then the agent doing task T2 from the plan. Point out how many files the agent touched and how many commands it ran.</div></details><div class="frame"><div class="scale"><section id="loop" class="dark">
-<div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
-<p class="eyebrow">Recap: the agent loop, for code</p>
-<h2>Read → plan → edit → run → observe → repeat</h2>
-<div class="flow">
-<div class="node"><h3>Read</h3><p>SPEC.md, AGENTS.md, the code</p></div>
-<p class="to">→</p>
-<div class="node"><h3>Edit</h3><p>Change one or more files</p></div>
-<p class="to">→</p>
-<div class="node"><h3>Run</h3><p>pytest, the app, a command</p></div>
-<p class="to">→</p>
-<div class="node"><h3>Observe</h3><p>Test output and error messages</p></div>
-</div>
-<p class="lead">For a coding agent, “observe” is mostly command output, errors and test results. Weak tests mean the agent is working half blind.</p>
-
-</section>
-</div></div><details class="notes"><summary>Speaker notes</summary><div>Keep this to 5 minutes. Sayan and Amrit covered the general agent loop and the harness. The only new point here: in coding, the observation step is mostly test output, which is why sessions 3 and 4 are about tests and verification.</div></details><div class="frame"><div class="scale"><section id="dial">
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Show 60 seconds of each, ideally on the hostel app: an autocomplete suggestion inside core.py, then the agent doing task T2 from the plan. Point out how many files the agent touched and how many commands it ran. One point from the agent loop (other speakers covered it in detail): when a coding agent “observes”, it mostly reads test output and error messages, so weak tests mean the agent works half blind.</div></details><div class="frame"><div class="scale"><section id="dial">
 <div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
 <p class="eyebrow">Autonomy</p>
 <h2>Autonomy is a dial, not a switch</h2>
@@ -196,15 +214,15 @@ body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
 <p class="eyebrow">Lab 2 · 45 minutes · pairs</p>
 <h2>Build report and search with an agent</h2>
 <div class="timeline">
-<div class="slot"><p class="min">5 min</p><h3>Read</h3><p>SPEC.md, PLAN.md and AGENTS.md on <span class="code">s2-start</span>.</p></div>
+<div class="slot"><p class="min">5 min</p><h3>Read</h3><p>SPEC.md, PLAN.md and AGENTS.md in the notebook.</p></div>
 <div class="slot"><p class="min">15 min</p><h3>Report: approval</h3><p>Tasks T2–T3. Approve each edit. Commit.</p></div>
 <div class="slot"><p class="min">15 min</p><h3>Search: autonomous</h3><p>Tasks T4–T5, 10‑minute limit. Read every test it wrote.</p></div>
 <div class="slot"><p class="min">10 min</p><h3>Independent check</h3><p>Commit, then run the instructor’s acceptance checks.</p></div>
 </div>
-<p class="lead"><b>20 minutes into the lab, if you’re stuck:</b> switch to <span class="code">s2-fallback</span>, an agent‑written patch. It may hide a defect, so find it.</p>
+<p class="lead"><b>20 minutes into the lab, if you’re stuck:</b> tick <span class="code">USE_FALLBACK</span> in the notebook to load an agent‑written version. It may hide a defect, so find it.</p>
 
 </section>
-</div></div><details class="notes"><summary>Speaker notes</summary><div>Start the lab by minute 30 of the slot, whatever slide you are on. Hand out Students open Lab2_Autonomous_Prototyping.ipynb in Colab. The notebook releases the acceptance checks only after a pair has committed, and unpacks them next to the project, where the AI helper never reads them. Log every surprise in docs/agent-failures.md. The fallback branch has one deliberate defect: the show command prints the verification answer.</div></details><div class="frame"><div class="scale"><section id="board">
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Start the lab by minute 30 of the slot, whatever slide you are on. Students open Lab2_Autonomous_Prototyping.ipynb in Colab. The notebook releases the acceptance checks only after a pair has committed, and unpacks them next to the project, where the AI helper never reads them. Log every surprise in docs/agent-failures.md. The fallback branch has one deliberate defect: the show command prints the verification answer.</div></details><div class="frame"><div class="scale"><section id="board">
 <div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
 <p class="eyebrow">Debrief · 10 minutes</p>
 <h2>The agent failure board</h2>
