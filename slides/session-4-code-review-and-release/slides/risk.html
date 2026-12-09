@@ -1,0 +1,13 @@
+<section id="risk">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
+<p class="eyebrow">Where to look first</p>
+<h2>Review depth follows risk and evidence</h2>
+<p class="lead">AI‑written code gets no exemption, and no extra suspicion either. It tends to go wrong in four places:</p>
+<div class="cards four">
+<div class="card"><h3>Plausible</h3><p>Reads well, so it gets skimmed.</p></div>
+<div class="card"><h3>Large</h3><p>Big diffs hide small changes.</p></div>
+<div class="card"><h3>Invented</h3><p>APIs, flags or files that don’t exist.</p></div>
+<div class="card"><h3>Weakened tests</h3><p>Session 3’s check: <span class="code">git diff tests/</span></p></div>
+</div>
+<aside>These are where to look first. They are not a reason to distrust every line equally. Spend review time on what touches the spec’s promises: claiming, the answer check, deletion.</aside>
+</section>

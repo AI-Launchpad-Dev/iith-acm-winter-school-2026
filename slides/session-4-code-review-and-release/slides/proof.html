@@ -1,0 +1,12 @@
+<section id="proof">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
+<p class="eyebrow">Findings need proof</p>
+<h2>Some AI findings are wrong</h2>
+<div class="pair">
+<div class="bad"><p class="label">From the AI review</p><h3>[HIGH] SQL injection in search_items</h3><p>“An attacker could inject <span class="code">' OR 1=1 --</span>”</p></div>
+<p class="arrow">→</p>
+<div class="good"><p class="label">Checked in 2 minutes</p><h3>REJECTED: this app has no SQL</h3><p>Read <span class="code">search_items</span>: plain text matching on a list loaded from a JSON file. <span class="code">grep -ri sql lostfound/</span> agrees.</p></div>
+</div>
+<p class="lead">Every finding needs: <b>file and line</b> · <b>the spec clause</b> · <b>a command or test that shows it.</b></p>
+<aside>Reject unsupported findings as firmly as you act on real ones. A false finding wastes review time and, worse, makes people ignore the next real one. The grep alone is not proof; reading the function is. This exact review is in docs/AI_REVIEW.md in the lab.</aside>
+</section>

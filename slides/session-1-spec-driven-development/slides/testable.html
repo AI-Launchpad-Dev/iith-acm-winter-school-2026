@@ -1,0 +1,11 @@
+<section id="testable">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Ambiguous vs testable</p>
+<h2>Could two good engineers build different things?</h2>
+<div class="rows" style="gap:28px">
+<div class="pair"><p class="bad"><span class="label">Ambiguous</span><br>“Search should be easy.”</p><p class="arrow">→</p><p class="good"><span class="label">Testable</span><br>Search ignores case and matches title, description and location.</p></div>
+<div class="pair"><p class="bad"><span class="label">Ambiguous</span><br>“Old stuff should be cleared out at some point.”</p><p class="arrow">→</p><p class="good"><span class="label">Testable</span><br><span class="code">unclaimed --days 7</span> lists open items found 7 or more days ago.</p></div>
+<div class="pair"><p class="bad"><span class="label">Ambiguous</span><br>“We don’t want people taking things that are not theirs.”</p><p class="arrow">→</p><p class="good"><span class="label">Testable</span><br>A claim needs the answer to the finder’s question, ignoring case and extra spaces; a wrong or empty answer is rejected.</p></div>
+</div>
+<aside>The test for ambiguity: could two good engineers read this sentence and build different things? If yes, rewrite it until they couldn’t. Every phrase on the left comes from the warden’s actual email, which students will see in the lab.</aside>
+</section>

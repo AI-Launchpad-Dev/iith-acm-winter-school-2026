@@ -1,0 +1,11 @@
+<section id="demo">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Demo · 3 minutes</p>
+<h2>A fix that quietly breaks something else</h2>
+<div class="cards two">
+<div class="card"><p class="tag">The fix</p><h3>“Add unclaimed report; tidy claim input handling”</h3><p>Looks harmless. The new feature works. All existing tests still pass.</p></div>
+<div class="card"><p class="tag">The break</p><h3>A stranger claims Priya’s umbrella</h3><p>The claim went through without the right answer. Nobody noticed, because nothing checked.</p></div>
+</div>
+<p class="lead">This exact change is waiting for you in today’s lab.</p>
+<aside>Show the symptom only: on feature/unclaimed-report, a claim goes through for someone who doesn’t know the answer. Don’t show the code or say how. Finding the cause is the lab. Ask: how would you have caught this before the warden did? Keep the cause hidden; the lab is built around it.</aside>
+</section>

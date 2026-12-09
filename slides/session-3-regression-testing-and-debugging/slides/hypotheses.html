@@ -1,0 +1,11 @@
+<section id="hypotheses" class="dark">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Using the agent to debug</p>
+<h2>Ask for hypotheses, not a fix</h2>
+<p class="prompt">My new regression test fails. Output: &lt;paste&gt;<br>Do NOT change any code or tests yet. Give me 2–3 hypotheses<br>for the cause, each with the exact line you suspect and a<br>command or check that would confirm it.</p>
+<div class="cards two">
+<div class="card"><h3>Why not “fix it”?</h3><p>You get the most plausible‑looking patch, not necessarily the cause.</p></div>
+<div class="card"><h3>Then you confirm one</h3><p>Run its check yourself, for example <span class="code">git diff start -- lostfound/</span></p></div>
+</div>
+<aside>The agent is good at generating hypotheses cheaply. Confirming one with evidence is the engineer’s job. Only after a hypothesis is confirmed do we let the agent fix, with the constraint that it may not touch existing valid tests.</aside>
+</section>

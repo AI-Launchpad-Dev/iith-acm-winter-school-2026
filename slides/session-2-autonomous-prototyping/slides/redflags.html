@@ -1,0 +1,14 @@
+<section id="redflags" class="dark">
+<div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Red flags</p>
+<h2>Stop the agent when it…</h2>
+<div class="cards">
+<div class="card"><h3>Edits files outside the task</h3><p>Scope creep makes review harder.</p></div>
+<div class="card"><h3>Adds a dependency</h3><p>AGENTS.md rule 1: standard library only.</p></div>
+<div class="card"><h3>Loops on the same error</h3><p>Three tries at the same fix: stop and narrow the task.</p></div>
+<div class="card"><h3>Weakens or deletes tests</h3><p>Changing a test to hide a failure. A spec change is different.</p></div>
+<div class="card"><h3>Says “done” with no evidence</h3><p>No test output shown means no evidence.</p></div>
+<div class="card"><h3>Shows the secret answer</h3><p>AC6: the verification answer is never printed.</p></div>
+</div>
+<aside>Changing a test is fine when the spec changed. Changing a test to make a failure go away is not. Each red flag students see goes into docs/agent-failures.md, which feeds session 3.</aside>
+</section>

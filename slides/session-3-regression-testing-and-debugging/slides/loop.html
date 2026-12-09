@@ -1,0 +1,16 @@
+<section id="loop">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">The debugging loop</p>
+<h2>Find the cause before you allow a fix</h2>
+<div class="flow">
+<div class="node"><h3>Reproduce</h3><p>Make it happen by hand</p></div>
+<p class="to">→</p>
+<div class="node"><h3>Failing test</h3><p>Watch it go red</p></div>
+<p class="to">→</p>
+<div class="node"><h3>Confirm a cause</h3><p>With evidence: a diff, a print, a test</p></div>
+<p class="to">→</p>
+<div class="node"><h3>Fix + full suite</h3><p>Red becomes green, other tests stay green</p></div>
+</div>
+<p class="lead">The red test is your evidence that the bug existed. The green suite shows the fix broke nothing that the other tests check.</p>
+<aside>Students will be tempted to jump straight to “agent, fix it”. In the lab, a pair must show the instructor a failing test before any implementation change.</aside>
+</section>

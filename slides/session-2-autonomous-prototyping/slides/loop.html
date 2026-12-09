@@ -1,0 +1,16 @@
+<section id="loop" class="dark">
+<div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Recap: the agent loop, for code</p>
+<h2>Read → plan → edit → run → observe → repeat</h2>
+<div class="flow">
+<div class="node"><h3>Read</h3><p>SPEC.md, AGENTS.md, the code</p></div>
+<p class="to">→</p>
+<div class="node"><h3>Edit</h3><p>Change one or more files</p></div>
+<p class="to">→</p>
+<div class="node"><h3>Run</h3><p>pytest, the app, a command</p></div>
+<p class="to">→</p>
+<div class="node"><h3>Observe</h3><p>Test output and error messages</p></div>
+</div>
+<p class="lead">For a coding agent, “observe” is mostly command output, errors and test results. Weak tests mean the agent is working half blind.</p>
+<aside>Keep this to 5 minutes. Sayan and Amrit covered the general agent loop and the harness. The only new point here: in coding, the observation step is mostly test output, which is why sessions 3 and 4 are about tests and verification.</aside>
+</section>

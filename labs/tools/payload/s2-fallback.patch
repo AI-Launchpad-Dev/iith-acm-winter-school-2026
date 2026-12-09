@@ -1,0 +1,197 @@
+diff --git a/docs/FALLBACK_README.md b/docs/FALLBACK_README.md
+new file mode 100644
+index 0000000..b7c2d03
+--- /dev/null
++++ b/docs/FALLBACK_README.md
+@@ -0,0 +1,7 @@
++# Session 2 fallback: an agent-generated patch for report + search
++
++Use this branch if your own agent run got stuck (sign-in, quota or time). It was produced by a coding agent.
++**It is not guaranteed to be correct.** Your job now is the second half of the lab:
++1. Read the diff: `git diff s2-start..s2-fallback -- lostfound/`
++2. Check it against AC1–AC6 in docs/SPEC.md, by hand and with the acceptance checks.
++3. Log anything wrong in docs/agent-failures.md, and fix it if you have time.
+diff --git a/lostfound/cli.py b/lostfound/cli.py
+index e421d64..a0af768 100644
+--- a/lostfound/cli.py
++++ b/lostfound/cli.py
+@@ -1,21 +1,70 @@
+ """Command-line interface: python -m lostfound <command> ...
+ 
+-No commands yet: they are built in Session 2 from docs/SPEC.md and docs/PLAN.md.
++Run `python -m lostfound --help` to see the commands.
+ """
+ 
+ from __future__ import annotations
+ 
+ import argparse
++import sys
++
++from . import core
++from .store import Store
++
++
++def _print_item(item: dict) -> None:
++    print(f"#{item['id']}  {item['title']}  [{item['status']}]")
++    print(f"     found {item['found_on']} at {item['location']}")
++    if item.get("description"):
++        print(f"     {item['description']}")
+ 
+ 
+ def build_parser() -> argparse.ArgumentParser:
+     p = argparse.ArgumentParser(prog="lostfound", description="Hostel Lost & Found")
+-    p.add_subparsers(dest="command")
++    sub = p.add_subparsers(dest="command", required=True)
++
++    r = sub.add_parser("report", help="report a found item")
++    r.add_argument("--title", required=True)
++    r.add_argument("--location", required=True)
++    r.add_argument("--found-on", required=True, help="YYYY-MM-DD")
++    r.add_argument("--question", required=True, help="verification question for the owner")
++    r.add_argument("--answer", required=True, help="answer only the owner would know")
++    r.add_argument("--description", default="")
++
++    s = sub.add_parser("search", help="search open items")
++    s.add_argument("query", nargs="?", default="")
++
++    sh = sub.add_parser("show", help="show one item and its verification question")
++    sh.add_argument("id", type=int)
+     return p
+ 
+ 
+ def main(argv: list[str] | None = None) -> int:
+     args = build_parser().parse_args(argv)
+-    if args.command is None:
+-        print("Hostel Lost & Found: no commands yet. See docs/SPEC.md and docs/PLAN.md.")
++    store = Store()
++    try:
++        if args.command == "report":
++            item_id = core.report_item(
++                store,
++                title=args.title,
++                location=args.location,
++                found_on=args.found_on,
++                question=args.question,
++                answer=args.answer,
++                description=args.description,
++            )
++            print(f"Reported item #{item_id}")
++        elif args.command == "search":
++            items = core.search_items(store, args.query)
++            if not items:
++                print("No open items match.")
++            for item in items:
++                _print_item(item)
++        elif args.command == "show":
++            item = core.get_item(store, args.id)
++            for key, value in item.items():
++                print(f"{key:>11}: {value}")
++    except core.LostFoundError as exc:
++        print(f"Error: {exc}", file=sys.stderr)
++        return 1
+     return 0
+diff --git a/lostfound/core.py b/lostfound/core.py
+index 494cea5..5184a82 100644
+--- a/lostfound/core.py
++++ b/lostfound/core.py
+@@ -1,7 +1,4 @@
+-"""Business rules for Hostel Lost & Found. See docs/SPEC.md for the behaviour to implement.
+-
+-Session 2: implement these one task at a time, following docs/PLAN.md.
+-"""
++"""Business rules for Hostel Lost & Found. See docs/SPEC.md for the behaviour these implement."""
+ 
+ from __future__ import annotations
+ 
+@@ -14,6 +11,17 @@ class LostFoundError(Exception):
+     """A rule in the spec was violated. The message is shown to the user."""
+ 
+ 
++def _normalise(text: str) -> str:
++    return " ".join(text.strip().lower().split())
++
++
++def _parse_date(value: str) -> date:
++    try:
++        return date.fromisoformat(value)
++    except ValueError as exc:
++        raise LostFoundError(f"found_on must be YYYY-MM-DD, got {value!r}") from exc
++
++
+ def report_item(
+     store: Store,
+     *,
+@@ -25,18 +33,66 @@ def report_item(
+     description: str = "",
+     today: date | None = None,
+ ) -> int:
+-    """Record a found item and return its new id (AC1-AC3). Task T2."""
+-    raise NotImplementedError("T2")
++    """Record a found item. Returns the new item's id."""
++    today = today or date.today()
++    title = title.strip()
++    if not 3 <= len(title) <= 80:
++        raise LostFoundError("title must be 3 to 80 characters")
++    if not location.strip():
++        raise LostFoundError("location is required")
++    found = _parse_date(found_on)
++    if found > today:
++        raise LostFoundError("found_on cannot be in the future")
++    if not question.strip() or not answer.strip():
++        raise LostFoundError("a verification question and answer are required")
+ 
++    data = store.load()
++    item_id = data["next_id"]
++    data["items"].append(
++        {
++            "id": item_id,
++            "title": title,
++            "description": description.strip(),
++            "location": location.strip(),
++            "found_on": found.isoformat(),
++            "question": question.strip(),
++            "answer": _normalise(answer),
++            "status": "open",
++            "claimed_by": None,
++        }
++    )
++    data["next_id"] = item_id + 1
++    store.save(data)
++    return item_id
+ 
+-def get_item(store: Store, item_id: int) -> dict:
+-    """Return one item WITHOUT its verification answer (AC6). Task T4/T5."""
+-    raise NotImplementedError("T5")
++
++def public_view(item: dict) -> dict:
++    """An item as students may see it: never expose the verification answer."""
++    return {k: v for k, v in item.items() if k != "answer"}
+ 
+ 
+ def search_items(store: Store, query: str = "") -> list[dict]:
+-    """Open items matching the query, newest first, answers hidden (AC4-AC6). Task T4."""
+-    raise NotImplementedError("T4")
++    """Open items whose title, description or location contains the query (case-insensitive).
++
++    An empty query returns every open item. Newest found_on first; ties by id.
++    """
++    q = _normalise(query)
++    results = []
++    for item in store.load()["items"]:
++        if item["status"] != "open":
++            continue
++        haystack = _normalise(" ".join([item["title"], item["description"], item["location"]]))
++        if q in haystack:
++            results.append(public_view(item))
++    results.sort(key=lambda i: (i["found_on"], i["id"]), reverse=True)
++    return results
++
++
++def get_item(store: Store, item_id: int) -> dict:
++    for item in store.load()["items"]:
++        if item["id"] == item_id:
++            return dict(item)
++    raise LostFoundError(f"no item with id {item_id}")
+ 
+ 
+ def claim_item(store: Store, item_id: int, *, name: str, answer: str) -> None:

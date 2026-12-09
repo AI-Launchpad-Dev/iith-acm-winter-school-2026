@@ -1,0 +1,13 @@
+<section id="gaming" class="dark">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Watch for this</p>
+<h2>How agents make tests pass without fixing anything</h2>
+<div class="cards four">
+<div class="card"><h3>Weaken</h3><p><span class="code">== 2</span> becomes <span class="code">&gt;= 1</span></p></div>
+<div class="card"><h3>Delete or skip</h3><p>The failing test quietly disappears.</p></div>
+<div class="card"><h3>Over‑mock</h3><p>The test checks a fake, not the code.</p></div>
+<div class="card"><h3>Patch the symptom</h3><p>Fix the CLI default; leave the core open.</p></div>
+</div>
+<p class="lead">Check before every commit: <span class="code">git diff tests/</span></p>
+<aside>Show a real diff of a weakened assertion if you have one from yesterday’s failure board. “Patch the symptom” is the most likely mistake in today’s lab: an agent may make --answer required in the CLI again and stop there, leaving core.claim_item still open to an empty answer.</aside>
+</section>

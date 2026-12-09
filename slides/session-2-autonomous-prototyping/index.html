@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S2 · Autonomous Prototyping with Coding Agents</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"><style>:root{--ink:#13203A;--paper:#F7F6F2;--card:#FFFFFF;--line:#DEDBD2;--body:#3B4660;--muted:#5D6880;--teal:#16716F;--amber:#F2A93B;--amber-soft:#FCEBCB;--red:#B4232F;--green:#1E6B3A;--darkbody:#C9D3E6}
+section{padding:128px;background:var(--paper);color:var(--body);font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.35;display:flex;flex-direction:column;gap:40px}
+section.dark{background:var(--ink);color:var(--darkbody)}
+section.accent{background:var(--amber);color:var(--ink)}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;color:var(--ink);margin:0;line-height:1.08}
+h1{font-size:96px;font-weight:700;letter-spacing:-1px}
+h2{font-size:64px;font-weight:700}
+h3{font-size:36px;font-weight:700}
+p{margin:0}
+section.dark h1,section.dark h2,section.dark h3{color:#F7F6F2}
+.eyebrow{font-family:'Space Grotesk',Arial,sans-serif;font-size:26px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal)}
+section.dark .eyebrow{color:var(--amber)}
+.lead{font-size:40px;line-height:1.3;color:var(--body);max-width:1500px}
+section.dark .lead{color:var(--darkbody)}
+.small{font-size:26px;color:var(--muted)}
+section.dark .small{color:#9FB0CC}
+.strip{position:absolute;top:56px;right:128px;width:880px;display:flex;gap:12px;justify-content:flex-end}
+.strip .step{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:2px;padding:6px 18px;border-radius:999px;border:2px solid var(--line);color:var(--muted)}
+.strip .step.on{background:var(--ink);border-color:var(--ink);color:#F7F6F2}
+section.dark .strip .step{border-color:#3A4A6B;color:#8FA0BF}
+section.dark .strip .step.on{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:16px}
+.card p{font-size:28px;color:var(--body)}
+.card .tag{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal)}
+section.dark .card{background:#1C2B4A;border-color:#2F4068}
+section.dark .card p{color:var(--darkbody)}
+section.dark .card .tag{color:var(--amber)}
+.prompt{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;line-height:1.45;background:var(--ink);color:#EAF0FA;border-radius:20px;padding:36px 44px}
+section.dark .prompt{background:#0B1528;border:2px solid #2F4068}
+.code{font-family:'JetBrains Mono','Courier New',monospace;font-size:0.9em;color:var(--teal);font-weight:700}
+section.dark .code{color:var(--amber)}
+.pair{display:grid;grid-template-columns:1fr 80px 1fr;gap:24px;align-items:center}
+.bad,.good{border-radius:20px;padding:22px 32px;font-size:28px;line-height:1.3}
+.bad{background:#F6E3E3;color:#5A1A20}
+.good{background:#DFF0E5;color:#163D24}
+.arrow{font-family:'Space Grotesk',Arial,sans-serif;font-size:48px;font-weight:700;color:var(--muted);text-align:center}
+.label{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:24px;letter-spacing:2px;text-transform:uppercase}
+.rows{display:flex;flex-direction:column;gap:20px}
+.row{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:baseline;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px 32px}
+.row .k{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:28px;color:var(--teal)}
+.row p{font-size:30px}
+.flow{display:flex;gap:20px;align-items:stretch}
+.flow .node{flex:1;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.flow .node h3{font-size:34px}
+.flow .node p{font-size:26px}
+.flow .to{font-family:'Space Grotesk',Arial,sans-serif;font-size:56px;font-weight:700;color:var(--amber);align-self:center}
+.big{font-family:'Space Grotesk',Arial,sans-serif;font-size:72px;font-weight:700;line-height:1.1;color:var(--ink);max-width:1600px}
+section.dark .big{color:#F7F6F2}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.slot{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:12px}
+.slot .min{font-family:'Space Grotesk',Arial,sans-serif;font-size:44px;font-weight:700;color:var(--teal)}
+.slot p{font-size:26px}
+.foot{position:absolute;bottom:64px;left:128px;width:1664px;font-size:24px;color:var(--muted)}
+section.dark .foot{color:#8FA0BF}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.card,.slot,.flow .node,.row{animation:rise .5s ease-out both}
+.cards > :nth-child(2),.timeline > :nth-child(2),.rows > :nth-child(2){animation-delay:.12s}
+.cards > :nth-child(3),.timeline > :nth-child(3),.rows > :nth-child(3){animation-delay:.24s}
+.cards > :nth-child(4),.timeline > :nth-child(4),.rows > :nth-child(4){animation-delay:.36s}
+.rows > :nth-child(5){animation-delay:.48s}
+.flow > :nth-child(3){animation-delay:.15s}.flow > :nth-child(5){animation-delay:.3s}.flow > :nth-child(7){animation-delay:.45s}
+.flow .node .tag{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal)}
+
+.scale *{animation:none!important}
+body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
+.wrap{max-width:1100px;margin:24px auto;padding:0 16px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;margin-top:24px;box-shadow:0 2px 10px rgba(0,0,0,.15);background:#F7F6F2}
+.scale{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0}
+.scale>section{width:1920px;height:1080px;box-sizing:border-box;position:relative}
+.notes{font-size:15px;color:#3B4660;background:#fff;padding:8px 14px;border:1px solid #DEDBD2}
+@media print{.notes{display:none}.frame{break-inside:avoid;box-shadow:none}}
+</style></head><body><div class="wrap"><h1 style="font-size:28px">S2 · Autonomous Prototyping with Coding Agents</h1>
+<p style="font-size:15px">Static viewer generated from this folder's deck source. Print to PDF from the browser for a handout.</p>
+<div class="frame"><div class="scale"><section id="cover" class="dark" style="justify-content:center">
+<div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">ACM India Winter School 2026 · IIT Hyderabad · Session 2 of 4</p>
+<h1>Autonomous Prototyping with Coding Agents</h1>
+<p class="lead">Letting an agent build from your spec, without losing control</p>
+<p class="small">Koundinya · 9 December 2026 · 15:45–17:15</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Session 2 of 4. In session 1 we wrote the spec. Now the agent builds, and the students stay in charge of what it does.</div></details><div class="frame"><div class="scale"><section id="where">
+<div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Where we are</p>
+<h2>You have a spec and a plan. Now the agent builds.</h2>
+<div class="cards">
+<div class="card"><p class="tag">From session 1</p><h3>docs/SPEC.md</h3><p>Report, search and claim, with acceptance criteria AC1–AC9.</p></div>
+<div class="card"><p class="tag">From session 1</p><h3>docs/PLAN.md</h3><p>Small tasks T1–T7, each with a check you can run.</p></div>
+<div class="card"><p class="tag">Today’s goal</p><h3>A vertical slice</h3><p>Report and search, working end to end and checked against AC1–AC6.</p></div>
+</div>
+<p class="lead">The rule still holds: the agent helps implement; <b>you</b> decide what is done.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Everyone starts today from the same reference spec on the s2-start branch, so pairs who struggled in session 1 aren’t behind. Their own spec from session 1 has the same structure.</div></details><div class="frame"><div class="scale"><section id="demo">
+<div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Demo · 2 minutes</p>
+<h2>Autocomplete finishes your line. An agent takes on your whole task.</h2>
+<div class="cards two">
+<div class="card"><p class="tag">Autocomplete</p><h3>Suggests the next few lines</h3><p>You stay in one file. You accept or reject each suggestion as you type.</p></div>
+<div class="card"><p class="tag">Coding agent</p><h3>Takes a task end to end</h3><p>Reads several files, edits them, runs commands and tests, reads the errors and tries again.</p></div>
+</div>
+<p class="lead">More power per prompt means more to check per prompt.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Show 60 seconds of each, ideally on the hostel app: an autocomplete suggestion inside core.py, then the agent doing task T2 from the plan. Point out how many files the agent touched and how many commands it ran.</div></details><div class="frame"><div class="scale"><section id="loop" class="dark">
+<div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Recap: the agent loop, for code</p>
+<h2>Read → plan → edit → run → observe → repeat</h2>
+<div class="flow">
+<div class="node"><h3>Read</h3><p>SPEC.md, AGENTS.md, the code</p></div>
+<p class="to">→</p>
+<div class="node"><h3>Edit</h3><p>Change one or more files</p></div>
+<p class="to">→</p>
+<div class="node"><h3>Run</h3><p>pytest, the app, a command</p></div>
+<p class="to">→</p>
+<div class="node"><h3>Observe</h3><p>Test output and error messages</p></div>
+</div>
+<p class="lead">For a coding agent, “observe” is mostly command output, errors and test results. Weak tests mean the agent is working half blind.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Keep this to 5 minutes. Sayan and Amrit covered the general agent loop and the harness. The only new point here: in coding, the observation step is mostly test output, which is why sessions 3 and 4 are about tests and verification.</div></details><div class="frame"><div class="scale"><section id="dial">
+<div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Autonomy</p>
+<h2>Autonomy is a dial, not a switch</h2>
+<div class="cards">
+<div class="card"><p class="tag">Low</p><h3>Suggest only</h3><p>The agent proposes; you type or paste. Good for learning and for risky code.</p></div>
+<div class="card"><p class="tag">Medium</p><h3>Edit with approval</h3><p>The agent edits and runs commands, but asks before each one.</p></div>
+<div class="card"><p class="tag">High</p><h3>Autonomous, with limits</h3><p>The agent works alone in a sandbox, with a time limit and a clear stop condition.</p></div>
+</div>
+<p class="lead">Turn it up when steps are <b>low‑risk and easy to undo</b>. Git commits let you undo changes to your files, not things the agent did outside them.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Ask: which of our tasks is safe for high autonomy? Search is low-risk. Anything touching the verification answer is not. In the lab, pairs do “report” at medium and “search” at high, from the same starting point, and compare. That comparison is a classroom observation, not an experiment with a conclusion.</div></details><div class="frame"><div class="scale"><section id="discipline">
+<div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Prototype discipline</p>
+<h2>Four habits that keep the agent on track</h2>
+<div class="rows">
+<div class="row"><p class="k">Thin slice</p><p>Get report and search working end to end before anything else.</p></div>
+<div class="row"><p class="k">One task</p><p>One task from PLAN.md per prompt, with its check named in the prompt.</p></div>
+<div class="row"><p class="k">Commit</p><p>Commit after every green step, so any bad turn is one <span class="code">git restore</span> away.</p></div>
+<div class="row"><p class="k">Time limit</p><p>Give the agent a budget (“stop after 10 minutes”) and a clear end point. Written in a prompt, a limit is a request; you still watch the clock.</p></div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>These habits are what make higher autonomy safe. Without commits, an agent that wanders off can leave you with a mess you can’t undo.</div></details><div class="frame"><div class="scale"><section id="redflags" class="dark">
+<div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Red flags</p>
+<h2>Stop the agent when it…</h2>
+<div class="cards">
+<div class="card"><h3>Edits files outside the task</h3><p>Scope creep makes review harder.</p></div>
+<div class="card"><h3>Adds a dependency</h3><p>AGENTS.md rule 1: standard library only.</p></div>
+<div class="card"><h3>Loops on the same error</h3><p>Three tries at the same fix: stop and narrow the task.</p></div>
+<div class="card"><h3>Weakens or deletes tests</h3><p>Changing a test to hide a failure. A spec change is different.</p></div>
+<div class="card"><h3>Says “done” with no evidence</h3><p>No test output shown means no evidence.</p></div>
+<div class="card"><h3>Shows the secret answer</h3><p>AC6: the verification answer is never printed.</p></div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Changing a test is fine when the spec changed. Changing a test to make a failure go away is not. Each red flag students see goes into docs/agent-failures.md, which feeds session 3.</div></details><div class="frame"><div class="scale"><section id="inspect">
+<div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Inspect, don’t trust</p>
+<h2>The agent’s summary is a claim, not evidence</h2>
+<div class="cards four">
+<div class="card"><p class="prompt" style="font-size:26px;padding:20px 24px">git status</p><p>Which files changed?</p></div>
+<div class="card"><p class="prompt" style="font-size:26px;padding:20px 24px">git diff</p><p>What exactly changed in them?</p></div>
+<div class="card"><p class="prompt" style="font-size:26px;padding:20px 24px">pytest -q</p><p>Run the tests yourself.</p></div>
+<div class="card"><p class="prompt" style="font-size:26px;padding:20px 24px">python -m lostfound</p><p>Use the app as the client would.</p></div>
+</div>
+<p class="lead">Four commands after every completed task, before you accept it.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Build the habit now: after every task the agent says is done, run these four commands before you accept anything. In session 4 we’ll see a pull request that says “all tests pass” and is still not ready to release.</div></details><div class="frame"><div class="scale"><section id="outside" class="accent" style="justify-content:center">
+<p class="eyebrow" style="color:#13203A">Why the acceptance checks come from outside</p>
+<p class="big" style="color:#13203A">An agent that writes both the code and its tests can make the same mistake in both.</p>
+<p class="lead" style="color:#13203A">Checks written by someone else are independent evidence. That’s the preview of session 4.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>If an agent misunderstands the spec, its tests will encode the same misunderstanding and pass. Independent checks break that loop. Tell pairs to watch for it in the lab: their own tests pass while an acceptance check fails. Be honest that “outside” here is a classroom rule, not a lock: the checks sit next to the repo, and we agree not to open them in the agent’s workspace.</div></details><div class="frame"><div class="scale"><section id="lab">
+<div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Lab 2 · 45 minutes · pairs</p>
+<h2>Build report and search with an agent</h2>
+<div class="timeline">
+<div class="slot"><p class="min">5 min</p><h3>Read</h3><p>SPEC.md, PLAN.md and AGENTS.md on <span class="code">s2-start</span>.</p></div>
+<div class="slot"><p class="min">15 min</p><h3>Report: approval</h3><p>Tasks T2–T3. Approve each edit. Commit.</p></div>
+<div class="slot"><p class="min">15 min</p><h3>Search: autonomous</h3><p>Tasks T4–T5, 10‑minute limit. Read every test it wrote.</p></div>
+<div class="slot"><p class="min">10 min</p><h3>Independent check</h3><p>Commit, then run the instructor’s acceptance checks.</p></div>
+</div>
+<p class="lead"><b>20 minutes into the lab, if you’re stuck:</b> switch to <span class="code">s2-fallback</span>, an agent‑written patch. It may hide a defect, so find it.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Start the lab by minute 30 of the slot, whatever slide you are on. Hand out Students open Lab2_Autonomous_Prototyping.ipynb in Colab. The notebook releases the acceptance checks only after a pair has committed, and unpacks them next to the project, where the AI helper never reads them. Log every surprise in docs/agent-failures.md. The fallback branch has one deliberate defect: the show command prints the verification answer.</div></details><div class="frame"><div class="scale"><section id="board">
+<div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Debrief · 10 minutes</p>
+<h2>The agent failure board</h2>
+<div class="cards two">
+<div class="card"><p class="tag">Collect</p><h3>Top failures from agent‑failures.md</h3><p>What did the agent do that you didn’t ask for? How did you notice?</p></div>
+<div class="card"><p class="tag">Compare</p><h3>Approval mode vs autonomous mode</h3><p>What was different? Which would you trust for a real client?</p></div>
+</div>
+<p class="lead">Photograph the board. It opens session 3 tomorrow morning.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Write the failures on the board grouped by red-flag type. Typical ones: extra files changed, tests weakened, the answer shown in output, “done” claimed without running the tests. Keep the photo for tomorrow’s first slide.</div></details><div class="frame"><div class="scale"><section id="exit" class="dark" style="justify-content:center">
+<div class="strip"><span class="step">Specify</span><span class="step on">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Exit ticket · individual · no AI · 5 minutes</p>
+<p class="big">Your agent finished the task but also edited <span class="code">store.py</span>, which was not in the task.</p>
+<p class="lead">What do you do, and why?</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Full marks: stop, review the diff, revert the out-of-scope change (or ask why it was needed), and name the reason: scope, review burden, or the AGENTS.md rule.</div></details></div>
+<script>function fit(){document.querySelectorAll('.frame').forEach(f=>f.firstChild.style.transform='scale('+f.clientWidth/1920+')')}addEventListener('resize',fit);fit();</script>
+</body></html>

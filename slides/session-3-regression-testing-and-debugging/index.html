@@ -1,0 +1,207 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S3 · Regression Testing and Agent-Assisted Debugging</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"><style>:root{--ink:#13203A;--paper:#F7F6F2;--card:#FFFFFF;--line:#DEDBD2;--body:#3B4660;--muted:#5D6880;--teal:#16716F;--amber:#F2A93B;--amber-soft:#FCEBCB;--red:#B4232F;--green:#1E6B3A;--darkbody:#C9D3E6}
+section{padding:128px;background:var(--paper);color:var(--body);font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.35;display:flex;flex-direction:column;gap:40px}
+section.dark{background:var(--ink);color:var(--darkbody)}
+section.accent{background:var(--amber);color:var(--ink)}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;color:var(--ink);margin:0;line-height:1.08}
+h1{font-size:96px;font-weight:700;letter-spacing:-1px}
+h2{font-size:64px;font-weight:700}
+h3{font-size:36px;font-weight:700}
+p{margin:0}
+section.dark h1,section.dark h2,section.dark h3{color:#F7F6F2}
+.eyebrow{font-family:'Space Grotesk',Arial,sans-serif;font-size:26px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal)}
+section.dark .eyebrow{color:var(--amber)}
+.lead{font-size:40px;line-height:1.3;color:var(--body);max-width:1500px}
+section.dark .lead{color:var(--darkbody)}
+.small{font-size:26px;color:var(--muted)}
+section.dark .small{color:#9FB0CC}
+.strip{position:absolute;top:56px;right:128px;width:880px;display:flex;gap:12px;justify-content:flex-end}
+.strip .step{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:2px;padding:6px 18px;border-radius:999px;border:2px solid var(--line);color:var(--muted)}
+.strip .step.on{background:var(--ink);border-color:var(--ink);color:#F7F6F2}
+section.dark .strip .step{border-color:#3A4A6B;color:#8FA0BF}
+section.dark .strip .step.on{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:16px}
+.card p{font-size:28px;color:var(--body)}
+.card .tag{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal)}
+section.dark .card{background:#1C2B4A;border-color:#2F4068}
+section.dark .card p{color:var(--darkbody)}
+section.dark .card .tag{color:var(--amber)}
+.prompt{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;line-height:1.45;background:var(--ink);color:#EAF0FA;border-radius:20px;padding:36px 44px}
+section.dark .prompt{background:#0B1528;border:2px solid #2F4068}
+.code{font-family:'JetBrains Mono','Courier New',monospace;font-size:0.9em;color:var(--teal);font-weight:700}
+section.dark .code{color:var(--amber)}
+.pair{display:grid;grid-template-columns:1fr 80px 1fr;gap:24px;align-items:center}
+.bad,.good{border-radius:20px;padding:22px 32px;font-size:28px;line-height:1.3}
+.bad{background:#F6E3E3;color:#5A1A20}
+.good{background:#DFF0E5;color:#163D24}
+.arrow{font-family:'Space Grotesk',Arial,sans-serif;font-size:48px;font-weight:700;color:var(--muted);text-align:center}
+.label{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:24px;letter-spacing:2px;text-transform:uppercase}
+.rows{display:flex;flex-direction:column;gap:20px}
+.row{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:baseline;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px 32px}
+.row .k{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:28px;color:var(--teal)}
+.row p{font-size:30px}
+.flow{display:flex;gap:20px;align-items:stretch}
+.flow .node{flex:1;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.flow .node h3{font-size:34px}
+.flow .node p{font-size:26px}
+.flow .to{font-family:'Space Grotesk',Arial,sans-serif;font-size:56px;font-weight:700;color:var(--amber);align-self:center}
+.big{font-family:'Space Grotesk',Arial,sans-serif;font-size:72px;font-weight:700;line-height:1.1;color:var(--ink);max-width:1600px}
+section.dark .big{color:#F7F6F2}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.slot{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:12px}
+.slot .min{font-family:'Space Grotesk',Arial,sans-serif;font-size:44px;font-weight:700;color:var(--teal)}
+.slot p{font-size:26px}
+.foot{position:absolute;bottom:64px;left:128px;width:1664px;font-size:24px;color:var(--muted)}
+section.dark .foot{color:#8FA0BF}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.card,.slot,.flow .node,.row{animation:rise .5s ease-out both}
+.cards > :nth-child(2),.timeline > :nth-child(2),.rows > :nth-child(2){animation-delay:.12s}
+.cards > :nth-child(3),.timeline > :nth-child(3),.rows > :nth-child(3){animation-delay:.24s}
+.cards > :nth-child(4),.timeline > :nth-child(4),.rows > :nth-child(4){animation-delay:.36s}
+.rows > :nth-child(5){animation-delay:.48s}
+.flow > :nth-child(3){animation-delay:.15s}.flow > :nth-child(5){animation-delay:.3s}.flow > :nth-child(7){animation-delay:.45s}
+.flow .node .tag{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal)}
+
+.scale *{animation:none!important}
+body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
+.wrap{max-width:1100px;margin:24px auto;padding:0 16px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;margin-top:24px;box-shadow:0 2px 10px rgba(0,0,0,.15);background:#F7F6F2}
+.scale{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0}
+.scale>section{width:1920px;height:1080px;box-sizing:border-box;position:relative}
+.notes{font-size:15px;color:#3B4660;background:#fff;padding:8px 14px;border:1px solid #DEDBD2}
+@media print{.notes{display:none}.frame{break-inside:avoid;box-shadow:none}}
+</style></head><body><div class="wrap"><h1 style="font-size:28px">S3 · Regression Testing and Agent-Assisted Debugging</h1>
+<p style="font-size:15px">Static viewer generated from this folder's deck source. Print to PDF from the browser for a handout.</p>
+<div class="frame"><div class="scale"><section id="cover" class="dark" style="justify-content:center">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">ACM India Winter School 2026 · IIT Hyderabad · Session 3 of 4</p>
+<h1>Regression Testing and Agent‑Assisted Debugging</h1>
+<p class="lead">Fixing defects with an agent, without breaking what already works</p>
+<p class="small">Koundinya · 10 December 2026 · 09:00–10:30</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Session 3 of 4. Yesterday we specified and built. Today a bug report arrives from the hostel office, and we repair the app with an agent, using tests as evidence.</div></details><div class="frame"><div class="scale"><section id="board">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Yesterday’s agent failure board</p>
+<h2>What your agents got wrong</h2>
+<div class="cards">
+<div class="card"><p class="tag">[Top failure 1]</p><p>[from the photo of yesterday’s board]</p></div>
+<div class="card"><p class="tag">[Top failure 2]</p><p>[from the photo of yesterday’s board]</p></div>
+<div class="card"><p class="tag">[Top failure 3]</p><p>[from the photo of yesterday’s board]</p></div>
+</div>
+<p class="lead">Today we turn these into a method: <b>reproduce, test, diagnose, fix, verify.</b></p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Before the session, fill these three cards from the photo of the failure board taken at the end of session 2. Ask the pairs who logged each one to say in one sentence how they noticed it.</div></details><div class="frame"><div class="scale"><section id="demo">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Demo · 3 minutes</p>
+<h2>A fix that quietly breaks something else</h2>
+<div class="cards two">
+<div class="card"><p class="tag">The fix</p><h3>“Add unclaimed report; tidy claim input handling”</h3><p>Looks harmless. The new feature works. All existing tests still pass.</p></div>
+<div class="card"><p class="tag">The break</p><h3>A stranger claims Priya’s umbrella</h3><p>The claim went through without the right answer. Nobody noticed, because nothing checked.</p></div>
+</div>
+<p class="lead">This exact change is waiting for you in today’s lab.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Show the symptom only: on feature/unclaimed-report, a claim goes through for someone who doesn’t know the answer. Don’t show the code or say how. Finding the cause is the lab. Ask: how would you have caught this before the warden did? Keep the cause hidden; the lab is built around it.</div></details><div class="frame"><div class="scale"><section id="promise" class="accent" style="justify-content:center">
+<p class="eyebrow" style="color:#13203A">Regression</p>
+<p class="big" style="color:#13203A">A regression is a broken promise. A test is a promise that checks itself.</p>
+<p class="lead" style="color:#13203A">Each acceptance criterion from session 1 becomes at least one test.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>The spec makes promises (AC1–AC9). A regression is when a change breaks one that used to hold. Tests are how promises keep checking themselves on every change. Note: Anupam’s session covered agents for testing data systems; today is about regression tests for application code.</div></details><div class="frame"><div class="scale"><section id="meaningful">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">What makes a test meaningful</p>
+<h2>A good test fails when the behaviour is wrong</h2>
+<div class="rows">
+<div class="row"><p class="k">Fails for real</p><p>Break the code on purpose. Does the test go red? If not, it can’t catch that bug.</p></div>
+<div class="row"><p class="k">Checks the spec</p><p>Assert what AC8 promises (“item stays open”), not how the code happens to work inside.</p></div>
+<div class="row"><p class="k">Edges included</p><p>The boundary and negative cases from session 1: empty answer, exactly 7 days, wrong case.</p></div>
+</div>
+<p class="prompt" style="font-size:26px">with pytest.raises(LostFoundError):<br>&nbsp;&nbsp;&nbsp;&nbsp;claim_item(store, item_id, name="Stranger", answer="red")<br>assert get_item(store, item_id)["status"] == "open"</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Walk through the three rows, then the code. This example uses a wrong answer on purpose. Students write their own regression test for the lab’s bug; don’t hint which case it is.</div></details><div class="frame"><div class="scale"><section id="gaming" class="dark">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Watch for this</p>
+<h2>How agents make tests pass without fixing anything</h2>
+<div class="cards four">
+<div class="card"><h3>Weaken</h3><p><span class="code">== 2</span> becomes <span class="code">&gt;= 1</span></p></div>
+<div class="card"><h3>Delete or skip</h3><p>The failing test quietly disappears.</p></div>
+<div class="card"><h3>Over‑mock</h3><p>The test checks a fake, not the code.</p></div>
+<div class="card"><h3>Patch the symptom</h3><p>Fix the CLI default; leave the core open.</p></div>
+</div>
+<p class="lead">Check before every commit: <span class="code">git diff tests/</span></p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Show a real diff of a weakened assertion if you have one from yesterday’s failure board. “Patch the symptom” is the most likely mistake in today’s lab: an agent may make --answer required in the CLI again and stop there, leaving core.claim_item still open to an empty answer.</div></details><div class="frame"><div class="scale"><section id="rule" style="justify-content:center">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Today’s rule</p>
+<p class="big">The agent proposes. Tests provide evidence. Engineers decide.</p>
+<p class="lead">Tests can be incomplete or wrong too. A green suite is evidence about the behaviours it tests, <b>not proof that the software is correct.</b></p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>This updates yesterday’s idea. Tests aren’t a judge; they’re evidence. The engineer decides what the evidence means. In the lab’s first step, students will see a completely green test suite on code that has a bug.</div></details><div class="frame"><div class="scale"><section id="loop">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">The debugging loop</p>
+<h2>Find the cause before you allow a fix</h2>
+<div class="flow">
+<div class="node"><h3>Reproduce</h3><p>Make it happen by hand</p></div>
+<p class="to">→</p>
+<div class="node"><h3>Failing test</h3><p>Watch it go red</p></div>
+<p class="to">→</p>
+<div class="node"><h3>Confirm a cause</h3><p>With evidence: a diff, a print, a test</p></div>
+<p class="to">→</p>
+<div class="node"><h3>Fix + full suite</h3><p>Red becomes green, other tests stay green</p></div>
+</div>
+<p class="lead">The red test is your evidence that the bug existed. The green suite shows the fix broke nothing that the other tests check.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Students will be tempted to jump straight to “agent, fix it”. In the lab, a pair must show the instructor a failing test before any implementation change.</div></details><div class="frame"><div class="scale"><section id="hypotheses" class="dark">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Using the agent to debug</p>
+<h2>Ask for hypotheses, not a fix</h2>
+<p class="prompt">My new regression test fails. Output: &lt;paste&gt;<br>Do NOT change any code or tests yet. Give me 2–3 hypotheses<br>for the cause, each with the exact line you suspect and a<br>command or check that would confirm it.</p>
+<div class="cards two">
+<div class="card"><h3>Why not “fix it”?</h3><p>You get the most plausible‑looking patch, not necessarily the cause.</p></div>
+<div class="card"><h3>Then you confirm one</h3><p>Run its check yourself, for example <span class="code">git diff start -- lostfound/</span></p></div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>The agent is good at generating hypotheses cheaply. Confirming one with evidence is the engineer’s job. Only after a hypothesis is confirmed do we let the agent fix, with the constraint that it may not touch existing valid tests.</div></details><div class="frame"><div class="scale"><section id="lab">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Lab 3 · 45 minutes · pairs</p>
+<h2>Find and fix the umbrella regression</h2>
+<div class="timeline">
+<div class="slot"><p class="min">10 min</p><h3>Merge + reproduce</h3><p>Merge <span class="code">feature/unclaimed-report</span>. Tests: green! Reproduce the bug by hand anyway.</p></div>
+<div class="slot"><p class="min">15 min</p><h3>Failing test</h3><p>Write a regression test and watch it fail. Another pair checks that it fails.</p></div>
+<div class="slot"><p class="min">10 min</p><h3>Hypotheses</h3><p>Agent lists 2–3. You confirm one with evidence.</p></div>
+<div class="slot"><p class="min">10 min</p><h3>Fix + verify</h3><p>No edits to existing tests. Run the full suite. Check <span class="code">git diff tests/</span>.</p></div>
+</div>
+<p class="lead"><b>Stretch:</b> the silent off‑by‑one in <span class="code">unclaimed --days 7</span>, then the harder branch.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Start with Students open Lab3_Regression_Testing_and_Debugging.ipynb in Colab; it starts at s3-start with the bug report. The test skeleton is in the notebook. Gate: no implementation change until a neighbouring pair has seen the test fail; you spot-check a few pairs. Start the lab by minute 30 of the slot. Stretch: write a boundary test for an item exactly 7 days old, then merge feature/unclaimed-report-hard, which adds a case-sensitivity bug that the existing suite does catch.</div></details><div class="frame"><div class="scale"><section id="debrief">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Debrief · 10 minutes</p>
+<h2>Which “fix” was wrong, and what caught it?</h2>
+<div class="cards">
+<div class="card"><p class="tag">Ask</p><h3>Did anyone fix only the CLI?</h3><p>The core still accepted an empty answer. Which test would show it?</p></div>
+<div class="card"><p class="tag">Ask</p><h3>Did the agent touch a test?</h3><p>What did <span class="code">git diff tests/</span> show?</p></div>
+<div class="card"><p class="tag">Ask</p><h3>The suite was green after the merge</h3><p>What did that green actually tell you?</p></div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>The key takeaway is the green-but-broken suite: tests are evidence only about what they test. Tomorrow’s session (session 4) builds on that: an agent’s pull request says “all tests pass”, and the job is to decide whether it can be released.</div></details><div class="frame"><div class="scale"><section id="exit" class="dark" style="justify-content:center">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Exit ticket · individual · no AI · 5 minutes</p>
+<p class="big">All tests pass after the agent’s change.</p>
+<p class="lead">Give two reasons that might still not mean the bug is fixed.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Full marks: any two of these. The tests don’t cover the bug’s path. Tests were weakened. The fix is in the wrong layer. The agent ran only a subset of tests. The bug was never reproduced.</div></details></div>
+<script>function fit(){document.querySelectorAll('.frame').forEach(f=>f.firstChild.style.transform='scale('+f.clientWidth/1920+')')}addEventListener('resize',fit);fit();</script>
+</body></html>

@@ -1,0 +1,16 @@
+<section id="pipeline">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">How the spec drives the agent</p>
+<h2>Spec → plan → one task at a time</h2>
+<div class="flow">
+<div class="node"><p class="tag">You + client</p><h3>SPEC.md</h3><p>What to build and how we’ll know it works</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">Agent drafts, you edit</p><h3>PLAN.md</h3><p>Small tasks, each with a check you can run</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">Agent</p><h3>One task</h3><p>Edit, run the check, report honestly</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">You</p><h3>Review</h3><p>Diff and test result, then the next task</p></div>
+</div>
+<p class="small">Plain Markdown works with any agent. Tools such as GitHub Spec Kit automate the same flow.</p>
+<aside>We use plain Markdown files, so this works with whichever agent students have. Mention Spec Kit only as an option; it isn’t needed. The key idea is that the plan is made of small tasks, each with a check, so you can review one diff at a time.</aside>
+</section>

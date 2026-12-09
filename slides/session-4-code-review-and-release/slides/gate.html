@@ -1,0 +1,12 @@
+<section id="gate">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
+<p class="eyebrow">The release gate</p>
+<h2>One command that can say HOLD</h2>
+<p class="prompt">python verify.py ../acceptance</p>
+<div class="rows">
+<div class="row"><p class="k">Runs</p><p>Unit tests · instructor acceptance checks · ruff lint with selected security rules</p></div>
+<div class="row"><p class="k">Says</p><p><b>RELEASE‑READY</b> (automated part) · <b>HOLD</b> (a check failed) · <b>CANNOT VERIFY</b> (a check couldn’t run, never a pass)</p></div>
+<div class="row"><p class="k">Humans add</p><p>Spec conformance · the answer is never shown · tests not weakened</p></div>
+</div>
+<aside>Point out CANNOT VERIFY: a missing tool or folder must never count as a pass. Even RELEASE-READY only covers the automated part; the human checks are in docs/RELEASE_CHECKLIST.md.</aside>
+</section>

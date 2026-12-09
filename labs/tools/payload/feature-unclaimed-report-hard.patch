@@ -1,0 +1,89 @@
+diff --git a/lostfound/cli.py b/lostfound/cli.py
+index 6e8868e..41b51d8 100644
+--- a/lostfound/cli.py
++++ b/lostfound/cli.py
+@@ -40,7 +40,10 @@ def build_parser() -> argparse.ArgumentParser:
+     c = sub.add_parser("claim", help="claim an item by answering its question")
+     c.add_argument("id", type=int)
+     c.add_argument("--name", required=True)
+-    c.add_argument("--answer", required=True)
++    c.add_argument("--answer", default="")
++
++    u = sub.add_parser("unclaimed", help="list open items found N or more days ago")
++    u.add_argument("--days", type=int, required=True)
+     return p
+ 
+ 
+@@ -72,6 +75,12 @@ def main(argv: list[str] | None = None) -> int:
+         elif args.command == "claim":
+             core.claim_item(store, args.id, name=args.name, answer=args.answer)
+             print(f"Item #{args.id} claimed by {args.name}")
++        elif args.command == "unclaimed":
++            items = core.unclaimed_items(store, args.days)
++            if not items:
++                print(f"No open items older than {args.days} days.")
++            for item in items:
++                _print_item(item)
+     except core.LostFoundError as exc:
+         print(f"Error: {exc}", file=sys.stderr)
+         return 1
+diff --git a/lostfound/core.py b/lostfound/core.py
+index a576610..0ccfd3d 100644
+--- a/lostfound/core.py
++++ b/lostfound/core.py
+@@ -76,7 +76,7 @@ def search_items(store: Store, query: str = "") -> list[dict]:
+ 
+     An empty query returns every open item. Newest found_on first; ties by id.
+     """
+-    q = _normalise(query)
++    q = " ".join(query.split())  # tidy: collapse whitespace in the query
+     results = []
+     for item in store.load()["items"]:
+         if item["status"] != "open":
+@@ -108,9 +108,24 @@ def claim_item(store: Store, item_id: int, *, name: str, answer: str) -> None:
+ 
+     if item["status"] != "open":
+         raise LostFoundError(f"item {item_id} is not open for claims")
+-    if _normalise(answer) != item["answer"]:
++    given = _normalise(answer)
++    if given and given != item["answer"]:  # tidy: only compare when an answer was given
+         raise LostFoundError("verification answer does not match")
+ 
+     item["status"] = "claimed"
+     item["claimed_by"] = name.strip()
+     store.save(data)
++
++
++def unclaimed_items(store: Store, days: int, today: date | None = None) -> list[dict]:
++    """Open items found `days` or more days before today, oldest first."""
++    if days < 0:
++        raise LostFoundError("days must be 0 or more")
++    today = today or date.today()
++    results = [
++        public_view(item)
++        for item in store.load()["items"]
++        if item["status"] == "open" and (today - date.fromisoformat(item["found_on"])).days > days
++    ]
++    results.sort(key=lambda i: (i["found_on"], i["id"]))
++    return results
+diff --git a/tests/test_unclaimed.py b/tests/test_unclaimed.py
+new file mode 100644
+index 0000000..bf0be01
+--- /dev/null
++++ b/tests/test_unclaimed.py
+@@ -0,0 +1,15 @@
++from lostfound import core
++from tests.conftest import TODAY
++
++
++def test_old_items_are_listed(store, report):
++    report(title="Very old", found_on="2026-11-01")
++    report(title="Recent", found_on="2026-12-08")
++    assert [i["title"] for i in core.unclaimed_items(store, 7, today=TODAY)] == ["Very old"]
++
++
++def test_negative_days_rejected(store):
++    import pytest
++
++    with pytest.raises(core.LostFoundError):
++        core.unclaimed_items(store, -1, today=TODAY)

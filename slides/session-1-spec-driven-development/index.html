@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S1 · Specification-Driven Development with AI Coding Agents</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"><style>:root{--ink:#13203A;--paper:#F7F6F2;--card:#FFFFFF;--line:#DEDBD2;--body:#3B4660;--muted:#5D6880;--teal:#16716F;--amber:#F2A93B;--amber-soft:#FCEBCB;--red:#B4232F;--green:#1E6B3A;--darkbody:#C9D3E6}
+section{padding:128px;background:var(--paper);color:var(--body);font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.35;display:flex;flex-direction:column;gap:40px}
+section.dark{background:var(--ink);color:var(--darkbody)}
+section.accent{background:var(--amber);color:var(--ink)}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;color:var(--ink);margin:0;line-height:1.08}
+h1{font-size:96px;font-weight:700;letter-spacing:-1px}
+h2{font-size:64px;font-weight:700}
+h3{font-size:36px;font-weight:700}
+p{margin:0}
+section.dark h1,section.dark h2,section.dark h3{color:#F7F6F2}
+.eyebrow{font-family:'Space Grotesk',Arial,sans-serif;font-size:26px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal)}
+section.dark .eyebrow{color:var(--amber)}
+.lead{font-size:40px;line-height:1.3;color:var(--body);max-width:1500px}
+section.dark .lead{color:var(--darkbody)}
+.small{font-size:26px;color:var(--muted)}
+section.dark .small{color:#9FB0CC}
+.strip{position:absolute;top:56px;right:128px;width:880px;display:flex;gap:12px;justify-content:flex-end}
+.strip .step{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:2px;padding:6px 18px;border-radius:999px;border:2px solid var(--line);color:var(--muted)}
+.strip .step.on{background:var(--ink);border-color:var(--ink);color:#F7F6F2}
+section.dark .strip .step{border-color:#3A4A6B;color:#8FA0BF}
+section.dark .strip .step.on{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:16px}
+.card p{font-size:28px;color:var(--body)}
+.card .tag{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal)}
+section.dark .card{background:#1C2B4A;border-color:#2F4068}
+section.dark .card p{color:var(--darkbody)}
+section.dark .card .tag{color:var(--amber)}
+.prompt{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;line-height:1.45;background:var(--ink);color:#EAF0FA;border-radius:20px;padding:36px 44px}
+section.dark .prompt{background:#0B1528;border:2px solid #2F4068}
+.code{font-family:'JetBrains Mono','Courier New',monospace;font-size:0.9em;color:var(--teal);font-weight:700}
+section.dark .code{color:var(--amber)}
+.pair{display:grid;grid-template-columns:1fr 80px 1fr;gap:24px;align-items:center}
+.bad,.good{border-radius:20px;padding:22px 32px;font-size:28px;line-height:1.3}
+.bad{background:#F6E3E3;color:#5A1A20}
+.good{background:#DFF0E5;color:#163D24}
+.arrow{font-family:'Space Grotesk',Arial,sans-serif;font-size:48px;font-weight:700;color:var(--muted);text-align:center}
+.label{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:24px;letter-spacing:2px;text-transform:uppercase}
+.rows{display:flex;flex-direction:column;gap:20px}
+.row{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:baseline;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px 32px}
+.row .k{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:28px;color:var(--teal)}
+.row p{font-size:30px}
+.flow{display:flex;gap:20px;align-items:stretch}
+.flow .node{flex:1;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.flow .node h3{font-size:34px}
+.flow .node p{font-size:26px}
+.flow .to{font-family:'Space Grotesk',Arial,sans-serif;font-size:56px;font-weight:700;color:var(--amber);align-self:center}
+.big{font-family:'Space Grotesk',Arial,sans-serif;font-size:72px;font-weight:700;line-height:1.1;color:var(--ink);max-width:1600px}
+section.dark .big{color:#F7F6F2}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.slot{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:12px}
+.slot .min{font-family:'Space Grotesk',Arial,sans-serif;font-size:44px;font-weight:700;color:var(--teal)}
+.slot p{font-size:26px}
+.foot{position:absolute;bottom:64px;left:128px;width:1664px;font-size:24px;color:var(--muted)}
+section.dark .foot{color:#8FA0BF}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.card,.slot,.flow .node,.row{animation:rise .5s ease-out both}
+.cards > :nth-child(2),.timeline > :nth-child(2),.rows > :nth-child(2){animation-delay:.12s}
+.cards > :nth-child(3),.timeline > :nth-child(3),.rows > :nth-child(3){animation-delay:.24s}
+.cards > :nth-child(4),.timeline > :nth-child(4),.rows > :nth-child(4){animation-delay:.36s}
+.rows > :nth-child(5){animation-delay:.48s}
+.flow > :nth-child(3){animation-delay:.15s}.flow > :nth-child(5){animation-delay:.3s}.flow > :nth-child(7){animation-delay:.45s}
+.flow .node .tag{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal)}
+
+.scale *{animation:none!important}
+body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
+.wrap{max-width:1100px;margin:24px auto;padding:0 16px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;margin-top:24px;box-shadow:0 2px 10px rgba(0,0,0,.15);background:#F7F6F2}
+.scale{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0}
+.scale>section{width:1920px;height:1080px;box-sizing:border-box;position:relative}
+.notes{font-size:15px;color:#3B4660;background:#fff;padding:8px 14px;border:1px solid #DEDBD2}
+@media print{.notes{display:none}.frame{break-inside:avoid;box-shadow:none}}
+</style></head><body><div class="wrap"><h1 style="font-size:28px">S1 · Specification-Driven Development with AI Coding Agents</h1>
+<p style="font-size:15px">Static viewer generated from this folder's deck source. Print to PDF from the browser for a handout.</p>
+<div class="frame"><div class="scale"><section id="cover" class="dark" style="justify-content:center">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">ACM India Winter School 2026 · IIT Hyderabad · Session 1 of 4</p>
+<h1>Specification‑Driven Development with AI Coding Agents</h1>
+<p class="lead">Turning a vague request into something an agent can build, and you can check</p>
+<p class="small">Koundinya · 9 December 2026 · 14:00–15:30</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Introduce yourself in one line. This is session 1 of 4. All four sessions use the same small app, and each one adds one engineering skill: specify, build, repair, verify. Today is “specify”.</div></details><div class="frame"><div class="scale"><section id="fde">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Your role for the next two days</p>
+<h2>You are a forward deployed engineer</h2>
+<div class="cards">
+<div class="card"><p class="tag">The client</p><h3>IITH Hostel Office</h3><p>Has a real problem and a vague way of describing it.</p></div>
+<div class="card"><p class="tag">The problem</p><h3>A messy lost‑and‑found notebook</h3><p>Bottles, ID cards, earphones, and items handed to the wrong person.</p></div>
+<div class="card"><p class="tag">Your teammate</p><h3>An AI coding agent</h3><p>Fast, tireless, and confident even when it is guessing.</p></div>
+</div>
+<p class="lead">One app, “Hostel Lost &amp; Found”, carries us through all four sessions.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>A forward deployed engineer sits with a client, turns a fuzzy problem into working software, and owns the outcome. Keep this framing brief: it is motivation, not a topic. Everyone works on the same small Python command-line app, so the skills are the focus, not the framework.</div></details><div class="frame"><div class="scale"><section id="rule" class="accent" style="justify-content:center">
+<p class="eyebrow" style="color:#13203A">The rule for all four sessions</p>
+<p class="big" style="color:#13203A">You own the specification, the evidence and the decision. The agent helps implement.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Come back to this slide at the start of every session. Today is about owning the specification. Session 2 is delegating within limits, session 3 is evidence, and session 4 is the decision.</div></details><div class="frame"><div class="scale"><section id="demo">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Live demo</p>
+<h2>A vague prompt vs a spec, judged by the same checks</h2>
+<div class="cards two">
+<div class="card"><p class="tag">Run A: vague prompt</p><p class="prompt" style="font-size:26px">Our hostel needs a lost and found app. Build the report and search commands.</p><p>Score against 6 acceptance checks: <b>[__ / 6]</b></p></div>
+<div class="card"><p class="tag">Run B: same agent, with SPEC.md</p><p class="prompt" style="font-size:26px">Read docs/SPEC.md and AGENTS.md. Implement the report and search commands.</p><p>Score against the same 6 checks: <b>[__ / 6]</b></p></div>
+</div>
+<p class="lead">Ask the room: what did Run A have to guess?</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Use the same starting repo, agent, settings and time budget (for example 10 minutes) for both runs; only the prompt differs. Rehearse both runs before the session, write the real scores into the brackets, and keep screen recordings as a backup in case the Wi‑Fi or the agent misbehaves. Both runs are scored against the same instructor acceptance checks, so this compares spec quality, not just randomness. Pause on the question before moving on.</div></details><div class="frame"><div class="scale"><section id="guesses">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">What the agent decided silently in Run A</p>
+<h2>Every silent guess is a risk of building the wrong thing</h2>
+<div class="cards four">
+<div class="card"><h3>Logins?</h3><p>Does every student need an account, or does the office run it?</p></div>
+<div class="card"><h3>Which fields?</h3><p>Title? Location? Date found? Photo?</p></div>
+<div class="card"><h3>Proof of ownership?</h3><p>How do we stop someone taking earphones that aren’t theirs?</p></div>
+<div class="card"><h3>What is “old”?</h3><p>Seven days? A semester? Delete it, or just list it?</p></div>
+</div>
+<p class="lead">A spec turns these guesses into decisions that <b>you</b> make with the client.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Point at the code from Run A: show where it picked fields, skipped verification or invented a login. None of these is wrong for the agent to guess, because nobody told it. That is our job.</div></details><div class="frame"><div class="scale"><section id="testable">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Ambiguous vs testable</p>
+<h2>Could two good engineers build different things?</h2>
+<div class="rows" style="gap:28px">
+<div class="pair"><p class="bad"><span class="label">Ambiguous</span><br>“Search should be easy.”</p><p class="arrow">→</p><p class="good"><span class="label">Testable</span><br>Search ignores case and matches title, description and location.</p></div>
+<div class="pair"><p class="bad"><span class="label">Ambiguous</span><br>“Old stuff should be cleared out at some point.”</p><p class="arrow">→</p><p class="good"><span class="label">Testable</span><br><span class="code">unclaimed --days 7</span> lists open items found 7 or more days ago.</p></div>
+<div class="pair"><p class="bad"><span class="label">Ambiguous</span><br>“We don’t want people taking things that are not theirs.”</p><p class="arrow">→</p><p class="good"><span class="label">Testable</span><br>A claim needs the answer to the finder’s question, ignoring case and extra spaces; a wrong or empty answer is rejected.</p></div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>The test for ambiguity: could two good engineers read this sentence and build different things? If yes, rewrite it until they couldn’t. Every phrase on the left comes from the warden’s actual email, which students will see in the lab.</div></details><div class="frame"><div class="scale"><section id="worked">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">One worked example: the “claim” feature</p>
+<h2>A spec, piece by piece</h2>
+<div class="rows">
+<div class="row"><p class="k">User story</p><p>As an owner, I want to prove the item is mine, so that I can take it back.</p></div>
+<div class="row"><p class="k">Acceptance</p><p><b>Given</b> an open item, <b>when</b> the claimant gives the correct answer, <b>then</b> its status becomes <span class="code">claimed</span>.</p></div>
+<div class="row"><p class="k">Edge case</p><p>Different case or extra spaces (“ priya ”) still count as correct.</p></div>
+<div class="row"><p class="k">Negative</p><p>A wrong <b>or empty</b> answer is rejected, and the item stays <span class="code">open</span>.</p></div>
+<div class="row"><p class="k">Non‑goal</p><p>No logins: the office assistant is trusted to run the tool.</p></div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>This one slide replaces three slides of theory. Point at each row as you name it: story, acceptance criterion, boundary case, negative case, non-goal. Students will write exactly these five kinds of lines in the lab. Plant a seed: the empty-answer case comes back in session 3, when a “tidy-up” by an agent breaks it.</div></details><div class="frame"><div class="scale"><section id="nongoals" class="dark">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Non‑goals</p>
+<h2>Tell your agent where to stop</h2>
+<div class="cards">
+<div class="card"><h3>No logins</h3><p>The office assistant is the only user.</p></div>
+<div class="card"><h3>No web or mobile UI</h3><p>Command line on the office computer.</p></div>
+<div class="card"><h3>No auto‑delete in v1</h3><p>Listing old items is fine; deleting records is not.</p></div>
+</div>
+<p class="lead">Agents tend to add features nobody asked for. A non‑goal is a feature you have decided <b>not</b> to build.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Non-goals protect scope and time. Without them, an agent may add an authentication system, a Flask server or a database, each with new bugs. Ask: what is one non-goal for your own college project?</div></details><div class="frame"><div class="scale"><section id="pipeline">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">How the spec drives the agent</p>
+<h2>Spec → plan → one task at a time</h2>
+<div class="flow">
+<div class="node"><p class="tag">You + client</p><h3>SPEC.md</h3><p>What to build and how we’ll know it works</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">Agent drafts, you edit</p><h3>PLAN.md</h3><p>Small tasks, each with a check you can run</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">Agent</p><h3>One task</h3><p>Edit, run the check, report honestly</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">You</p><h3>Review</h3><p>Diff and test result, then the next task</p></div>
+</div>
+<p class="small">Plain Markdown works with any agent. Tools such as GitHub Spec Kit automate the same flow.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>We use plain Markdown files, so this works with whichever agent students have. Mention Spec Kit only as an option; it isn’t needed. The key idea is that the plan is made of small tasks, each with a check, so you can review one diff at a time.</div></details><div class="frame"><div class="scale"><section id="files">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Context the agent can load</p>
+<h2>Agents forget your chat. Files persist.</h2>
+<div class="cards two">
+<div class="card"><p class="tag">What to build</p><h3>docs/SPEC.md</h3><p>Problem, users, acceptance criteria, non‑goals, constraints, decisions on open questions.</p></div>
+<div class="card"><p class="tag">How to work here</p><h3>AGENTS.md</h3><p>Commands to run, “don’t add dependencies”, “never weaken a test”, “ask if the spec is unclear”.</p></div>
+</div>
+<p class="lead">Many agents load AGENTS.md automatically; for SPEC.md, name it in your prompt. Loading a file <b>does not guarantee</b> the agent follows it, which is why sessions 3 and 4 are about checking.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Be precise here: these files are not the agent’s memory in a human sense. They are persistent files that get loaded into the agent’s context. Link back to Amrit’s session on context engineering and Avni’s session on memory: this is the same idea, applied to a codebase. Students will add one rule of their own to AGENTS.md in the lab.</div></details><div class="frame"><div class="scale"><section id="interview" class="dark">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Technique</p>
+<h2>“Interview me first”</h2>
+<p class="prompt">Read docs/warden_email.md and docs/SPEC.md. Do NOT write any code.<br>List up to 5 places where the spec is ambiguous or where two developers<br>could build different things. Quote the line and ask me one question each.<br>Do not suggest answers.</p>
+<div class="cards two">
+<div class="card"><h3>The agent asks</h3><p>It is good at spotting gaps, because it would have to guess there.</p></div>
+<div class="card"><h3>You decide</h3><p>Never let it answer its own questions. That is the client’s call, through you.</p></div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>This flips the usual pattern: instead of the agent jumping to code, it acts as a careful reviewer of your spec. Demo it live on the warden’s email if time allows (about 2 minutes). In the lab this step is limited to 10 minutes so pairs don’t get lost in negotiation with the agent.</div></details><div class="frame"><div class="scale"><section id="lab">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Lab 1 · 45 minutes · pairs</p>
+<h2>Turn the warden’s email into a spec</h2>
+<div class="timeline">
+<div class="slot"><p class="min">10 min</p><h3>Find ambiguities</h3><p>No AI. List 3 or more sentences in the email that could be built two ways.</p></div>
+<div class="slot"><p class="min">15 min</p><h3>Write SPEC.md</h3><p>5+ acceptance criteria, 1+ boundary, 1+ negative, 2+ non‑goals.</p></div>
+<div class="slot"><p class="min">10 min</p><h3>Agent critique</h3><p>“Interview me first”. Resolve its questions yourself. Strict 10‑minute limit.</p></div>
+<div class="slot"><p class="min">10 min</p><h3>Plan + rule</h3><p>Agent drafts PLAN.md, you edit it. Add one rule of your own to AGENTS.md.</p></div>
+</div>
+<p class="prompt" style="font-size:26px">Open Lab1_Spec_Driven_Development.ipynb in Google Colab and run the setup cell</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Start the lab by minute 30 of the slot, whatever slide you are on. Walk the room. The most common problem is criteria like “search should be fast” with no measure. Push pairs to write the boundary and negative cases; those are what most students skip. If a pair finishes early: swap specs with the next pair and each find one ambiguity in the other’s spec.</div></details><div class="frame"><div class="scale"><section id="debrief">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Debrief · 10 minutes</p>
+<h2>What changed after the agent’s critique?</h2>
+<div class="cards two">
+<div class="card"><p class="tag">Two pairs show</p><h3>One criterion, before and after</h3><p>Which question from the agent made you rewrite it?</p></div>
+<div class="card"><p class="tag">Ask the room</p><h3>What would have gone wrong?</h3><p>If you had handed the agent the “before” version, what would it have built?</p></div>
+</div>
+<p class="lead">Next session: you hand this spec to the agent and let it build, without losing control.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Pick one pair with a strong boundary or negative case and one whose spec improved a lot after the agent’s questions. Keep it to 10 minutes. Bridge to session 2: the reference spec they will build from has the same structure as theirs.</div></details><div class="frame"><div class="scale"><section id="exit" class="dark" style="justify-content:center">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Exit ticket · individual · no AI · 5 minutes</p>
+<p class="big">Rewrite as one testable acceptance criterion:</p>
+<p class="prompt" style="font-size:40px">“Search should be fast and easy to use.”</p>
+<p class="lead">Use Given / When / Then. Make “fast” and “easy” measurable.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Collect on paper or with a form. Full marks: Given/When/Then, with “fast” measurable (for example, “Given 500 items on the office laptop, results appear within 1 second”) and “easy” measurable (for example, “a one-word query matches regardless of case”). This checks understanding independent of what the agent did in the lab.</div></details></div>
+<script>function fit(){document.querySelectorAll('.frame').forEach(f=>f.firstChild.style.transform='scale('+f.clientWidth/1920+')')}addEventListener('resize',fit);fit();</script>
+</body></html>

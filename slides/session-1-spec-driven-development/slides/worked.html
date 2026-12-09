@@ -1,0 +1,13 @@
+<section id="worked">
+<div class="strip"><span class="step on">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">One worked example: the “claim” feature</p>
+<h2>A spec, piece by piece</h2>
+<div class="rows">
+<div class="row"><p class="k">User story</p><p>As an owner, I want to prove the item is mine, so that I can take it back.</p></div>
+<div class="row"><p class="k">Acceptance</p><p><b>Given</b> an open item, <b>when</b> the claimant gives the correct answer, <b>then</b> its status becomes <span class="code">claimed</span>.</p></div>
+<div class="row"><p class="k">Edge case</p><p>Different case or extra spaces (“ priya ”) still count as correct.</p></div>
+<div class="row"><p class="k">Negative</p><p>A wrong <b>or empty</b> answer is rejected, and the item stays <span class="code">open</span>.</p></div>
+<div class="row"><p class="k">Non‑goal</p><p>No logins: the office assistant is trusted to run the tool.</p></div>
+</div>
+<aside>This one slide replaces three slides of theory. Point at each row as you name it: story, acceptance criterion, boundary case, negative case, non-goal. Students will write exactly these five kinds of lines in the lab. Plant a seed: the empty-answer case comes back in session 3, when a “tidy-up” by an agent breaks it.</aside>
+</section>

@@ -1,0 +1,12 @@
+<section id="lab">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
+<p class="eyebrow">Lab 4 · 45 minutes · pairs</p>
+<h2>Release or hold the close‑claims pull request</h2>
+<div class="timeline">
+<div class="slot"><p class="min">10 min</p><h3>Read the diff</h3><p>Against SPEC.md, with no AI.</p></div>
+<div class="slot"><p class="min">15 min</p><h3>AI review</h3><p>Prove or reject each finding. Compare with <span class="code">docs/AI_REVIEW.md</span>.</p></div>
+<div class="slot"><p class="min">5 min</p><h3>Run the gate</h3><p>On the PR branch: <span class="code">python verify.py ../acceptance</span></p></div>
+<div class="slot"><p class="min">15 min</p><h3>Fix one, then decide</h3><p>One defect fixed with a test. RELEASE or HOLD, with evidence.</p></div>
+</div>
+<aside>Start the lab by minute 30 of the slot. Students open Lab4_Code_Review_and_Release.ipynb in Colab. It creates the pr/close-claims branch, shows PR_DESCRIPTION.md and the diff, and switches to the PR branch before the gate. Fill in docs/RELEASE_CHECKLIST.md. Step 4 is 10 minutes for the fix and 5 for the decision. Walk around during step 1 and ask: which spec line does this change touch?</aside>
+</section>

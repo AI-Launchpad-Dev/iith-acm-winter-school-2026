@@ -1,0 +1,11 @@
+<section id="debrief">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
+<p class="eyebrow">Debrief · 10 minutes</p>
+<h2>Who released, who held, and why?</h2>
+<div class="cards">
+<div class="card"><p class="tag">Caught by the AI review</p><h3>Partial answers accepted</h3><p><span class="code">answer in stored</span> lets “blue” claim the umbrella.</p></div>
+<div class="card"><p class="tag">Caught only by the spec</p><h3>close deletes the record</h3><p>No test and no AI review flagged it.</p></div>
+<div class="card"><p class="tag">Rejected</p><h3>SQL injection</h3><p>There is no SQL in this app.</p></div>
+</div>
+<aside>About 7 minutes here, then 3 for the lifecycle slide; “What to practise next” is also in the handout, so skip it if short of time. Take a show of hands first: RELEASE or HOLD. Then reveal. The headline is the second card: close silently deletes records instead of marking them closed, which only someone reading the spec catches. Also mention P3, close works on items that were never claimed. Bonus: with “answer in stored”, an empty answer is a substring of every answer, so session 3’s empty-answer bug comes back in the core. The right answer is HOLD, with evidence.</aside>
+</section>

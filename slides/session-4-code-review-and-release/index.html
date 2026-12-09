@@ -1,0 +1,223 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>S4 · Code Review and Release Verification for AI-Generated Software</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"><style>:root{--ink:#13203A;--paper:#F7F6F2;--card:#FFFFFF;--line:#DEDBD2;--body:#3B4660;--muted:#5D6880;--teal:#16716F;--amber:#F2A93B;--amber-soft:#FCEBCB;--red:#B4232F;--green:#1E6B3A;--darkbody:#C9D3E6}
+section{padding:128px;background:var(--paper);color:var(--body);font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.35;display:flex;flex-direction:column;gap:40px}
+section.dark{background:var(--ink);color:var(--darkbody)}
+section.accent{background:var(--amber);color:var(--ink)}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;color:var(--ink);margin:0;line-height:1.08}
+h1{font-size:96px;font-weight:700;letter-spacing:-1px}
+h2{font-size:64px;font-weight:700}
+h3{font-size:36px;font-weight:700}
+p{margin:0}
+section.dark h1,section.dark h2,section.dark h3{color:#F7F6F2}
+.eyebrow{font-family:'Space Grotesk',Arial,sans-serif;font-size:26px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal)}
+section.dark .eyebrow{color:var(--amber)}
+.lead{font-size:40px;line-height:1.3;color:var(--body);max-width:1500px}
+section.dark .lead{color:var(--darkbody)}
+.small{font-size:26px;color:var(--muted)}
+section.dark .small{color:#9FB0CC}
+.strip{position:absolute;top:56px;right:128px;width:880px;display:flex;gap:12px;justify-content:flex-end}
+.strip .step{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:2px;padding:6px 18px;border-radius:999px;border:2px solid var(--line);color:var(--muted)}
+.strip .step.on{background:var(--ink);border-color:var(--ink);color:#F7F6F2}
+section.dark .strip .step{border-color:#3A4A6B;color:#8FA0BF}
+section.dark .strip .step.on{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:16px}
+.card p{font-size:28px;color:var(--body)}
+.card .tag{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal)}
+section.dark .card{background:#1C2B4A;border-color:#2F4068}
+section.dark .card p{color:var(--darkbody)}
+section.dark .card .tag{color:var(--amber)}
+.prompt{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;line-height:1.45;background:var(--ink);color:#EAF0FA;border-radius:20px;padding:36px 44px}
+section.dark .prompt{background:#0B1528;border:2px solid #2F4068}
+.code{font-family:'JetBrains Mono','Courier New',monospace;font-size:0.9em;color:var(--teal);font-weight:700}
+section.dark .code{color:var(--amber)}
+.pair{display:grid;grid-template-columns:1fr 80px 1fr;gap:24px;align-items:center}
+.bad,.good{border-radius:20px;padding:22px 32px;font-size:28px;line-height:1.3}
+.bad{background:#F6E3E3;color:#5A1A20}
+.good{background:#DFF0E5;color:#163D24}
+.arrow{font-family:'Space Grotesk',Arial,sans-serif;font-size:48px;font-weight:700;color:var(--muted);text-align:center}
+.label{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:24px;letter-spacing:2px;text-transform:uppercase}
+.rows{display:flex;flex-direction:column;gap:20px}
+.row{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:baseline;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px 32px}
+.row .k{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:28px;color:var(--teal)}
+.row p{font-size:30px}
+.flow{display:flex;gap:20px;align-items:stretch}
+.flow .node{flex:1;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.flow .node h3{font-size:34px}
+.flow .node p{font-size:26px}
+.flow .to{font-family:'Space Grotesk',Arial,sans-serif;font-size:56px;font-weight:700;color:var(--amber);align-self:center}
+.big{font-family:'Space Grotesk',Arial,sans-serif;font-size:72px;font-weight:700;line-height:1.1;color:var(--ink);max-width:1600px}
+section.dark .big{color:#F7F6F2}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.slot{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:12px}
+.slot .min{font-family:'Space Grotesk',Arial,sans-serif;font-size:44px;font-weight:700;color:var(--teal)}
+.slot p{font-size:26px}
+.foot{position:absolute;bottom:64px;left:128px;width:1664px;font-size:24px;color:var(--muted)}
+section.dark .foot{color:#8FA0BF}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.card,.slot,.flow .node,.row{animation:rise .5s ease-out both}
+.cards > :nth-child(2),.timeline > :nth-child(2),.rows > :nth-child(2){animation-delay:.12s}
+.cards > :nth-child(3),.timeline > :nth-child(3),.rows > :nth-child(3){animation-delay:.24s}
+.cards > :nth-child(4),.timeline > :nth-child(4),.rows > :nth-child(4){animation-delay:.36s}
+.rows > :nth-child(5){animation-delay:.48s}
+.flow > :nth-child(3){animation-delay:.15s}.flow > :nth-child(5){animation-delay:.3s}.flow > :nth-child(7){animation-delay:.45s}
+.flow .node .tag{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal)}
+
+.scale *{animation:none!important}
+body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
+.wrap{max-width:1100px;margin:24px auto;padding:0 16px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;margin-top:24px;box-shadow:0 2px 10px rgba(0,0,0,.15);background:#F7F6F2}
+.scale{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0}
+.scale>section{width:1920px;height:1080px;box-sizing:border-box;position:relative}
+.notes{font-size:15px;color:#3B4660;background:#fff;padding:8px 14px;border:1px solid #DEDBD2}
+@media print{.notes{display:none}.frame{break-inside:avoid;box-shadow:none}}
+</style></head><body><div class="wrap"><h1 style="font-size:28px">S4 · Code Review and Release Verification for AI-Generated Software</h1>
+<p style="font-size:15px">Static viewer generated from this folder's deck source. Print to PDF from the browser for a handout.</p>
+<div class="frame"><div class="scale"><section id="cover" class="dark" style="justify-content:center">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
+<p class="eyebrow">ACM India Winter School 2026 · IIT Hyderabad · Session 4 of 4</p>
+<h1>Code Review and Release Verification for AI‑Generated Software</h1>
+<p class="lead">Deciding, with evidence, whether an agent’s change can ship</p>
+<p class="small">Koundinya · 10 December 2026 · 10:45–12:15</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Last session. We specified, built and repaired. Now a coding agent opens a pull request and says it is ready to release. Our job is to decide, with evidence.</div></details><div class="frame"><div class="scale"><section id="demo">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
+<p class="eyebrow">Demo · 3 minutes</p>
+<h2>Two true statements about the same pull request</h2>
+<div class="cards two">
+<div class="card"><p class="tag">The agent’s summary</p><h3>“All 23 tests pass. Ready to merge and release as v1.0.”</h3><p>Run it: 23 passed.</p></div>
+<div class="card"><p class="tag">Also true</p><h3>A stranger claims Priya’s umbrella with “blue”</h3><p>The real answer was “blue with a wooden handle”.</p></div>
+</div>
+<p class="lead">How can both be true at the same time?</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>On pr/close-claims, run pytest (23 passed), then report an umbrella with the answer “blue with a wooden handle” and claim it with just “blue”. Let students answer the question; the answer is that the tests don’t check what the spec promises. Don’t reveal the other defects yet: finding them is the lab.</div></details><div class="frame"><div class="scale"><section id="spec" class="accent" style="justify-content:center">
+<p class="eyebrow" style="color:#13203A">Code review</p>
+<p class="big" style="color:#13203A">Review against the spec, not the summary.</p>
+<p class="lead" style="color:#13203A">For every change, ask: which spec line does it satisfy, and which does it break?</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>The PR description is written by the same agent that wrote the code. It describes intent, not behaviour. The spec from session 1 is the reference. Open SPEC.md beside the diff.</div></details><div class="frame"><div class="scale"><section id="risk">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
+<p class="eyebrow">Where to look first</p>
+<h2>Review depth follows risk and evidence</h2>
+<p class="lead">AI‑written code gets no exemption, and no extra suspicion either. It tends to go wrong in four places:</p>
+<div class="cards four">
+<div class="card"><h3>Plausible</h3><p>Reads well, so it gets skimmed.</p></div>
+<div class="card"><h3>Large</h3><p>Big diffs hide small changes.</p></div>
+<div class="card"><h3>Invented</h3><p>APIs, flags or files that don’t exist.</p></div>
+<div class="card"><h3>Weakened tests</h3><p>Session 3’s check: <span class="code">git diff tests/</span></p></div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>These are where to look first. They are not a reason to distrust every line equally. Spend review time on what touches the spec’s promises: claiming, the answer check, deletion.</div></details><div class="frame"><div class="scale"><section id="independent" class="dark">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
+<p class="eyebrow">Independent verification</p>
+<h2>The author’s agent should not be the only reviewer</h2>
+<div class="flow">
+<div class="node"><h3>AI first pass</h3><p>Lists possible findings</p></div>
+<p class="to">→</p>
+<div class="node"><h3>Human proves each one</h3><p>Or rejects it</p></div>
+<p class="to">→</p>
+<div class="node"><h3>Human decides</h3><p>RELEASE or HOLD</p></div>
+</div>
+<p class="lead">Plus acceptance checks written by someone else, and kept out of the author’s workspace.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Same idea as the instructor acceptance checks students have met since session 2: they live outside the student repo by agreement, so the agent isn’t pointed at them. That is a working rule, not a lock. Link to Amrit’s and Niyati’s sessions on harnesses if useful, without repeating them.</div></details><div class="frame"><div class="scale"><section id="proof">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
+<p class="eyebrow">Findings need proof</p>
+<h2>Some AI findings are wrong</h2>
+<div class="pair">
+<div class="bad"><p class="label">From the AI review</p><h3>[HIGH] SQL injection in search_items</h3><p>“An attacker could inject <span class="code">' OR 1=1 --</span>”</p></div>
+<p class="arrow">→</p>
+<div class="good"><p class="label">Checked in 2 minutes</p><h3>REJECTED: this app has no SQL</h3><p>Read <span class="code">search_items</span>: plain text matching on a list loaded from a JSON file. <span class="code">grep -ri sql lostfound/</span> agrees.</p></div>
+</div>
+<p class="lead">Every finding needs: <b>file and line</b> · <b>the spec clause</b> · <b>a command or test that shows it.</b></p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Reject unsupported findings as firmly as you act on real ones. A false finding wastes review time and, worse, makes people ignore the next real one. The grep alone is not proof; reading the function is. This exact review is in docs/AI_REVIEW.md in the lab.</div></details><div class="frame"><div class="scale"><section id="gate">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
+<p class="eyebrow">The release gate</p>
+<h2>One command that can say HOLD</h2>
+<p class="prompt">python verify.py ../acceptance</p>
+<div class="rows">
+<div class="row"><p class="k">Runs</p><p>Unit tests · instructor acceptance checks · ruff lint with selected security rules</p></div>
+<div class="row"><p class="k">Says</p><p><b>RELEASE‑READY</b> (automated part) · <b>HOLD</b> (a check failed) · <b>CANNOT VERIFY</b> (a check couldn’t run, never a pass)</p></div>
+<div class="row"><p class="k">Humans add</p><p>Spec conformance · the answer is never shown · tests not weakened</p></div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Point out CANNOT VERIFY: a missing tool or folder must never count as a pass. Even RELEASE-READY only covers the automated part; the human checks are in docs/RELEASE_CHECKLIST.md.</div></details><div class="frame"><div class="scale"><section id="teams" class="dark">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
+<p class="eyebrow">At company scale</p>
+<h2>What real teams add to the gate</h2>
+<div class="cards four">
+<div class="card"><h3>Type checks</h3><p>Catch whole classes of mistakes before review.</p></div>
+<div class="card"><h3>Dependency checks</h3><p>Known vulnerabilities, and that each package is real and the one you meant.</p></div>
+<div class="card"><h3>Versions + changelog</h3><p>What changed, for whom.</p></div>
+<div class="card"><h3>CI on every PR</h3><p>The gate runs whether anyone remembers or not.</p></div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Keep this short. Niyati’s governance session covers the same idea at organisation scale; point back to it. “Packages that don’t exist” refers to agents inventing dependency names.</div></details><div class="frame"><div class="scale"><section id="lab">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
+<p class="eyebrow">Lab 4 · 45 minutes · pairs</p>
+<h2>Release or hold the close‑claims pull request</h2>
+<div class="timeline">
+<div class="slot"><p class="min">10 min</p><h3>Read the diff</h3><p>Against SPEC.md, with no AI.</p></div>
+<div class="slot"><p class="min">15 min</p><h3>AI review</h3><p>Prove or reject each finding. Compare with <span class="code">docs/AI_REVIEW.md</span>.</p></div>
+<div class="slot"><p class="min">5 min</p><h3>Run the gate</h3><p>On the PR branch: <span class="code">python verify.py ../acceptance</span></p></div>
+<div class="slot"><p class="min">15 min</p><h3>Fix one, then decide</h3><p>One defect fixed with a test. RELEASE or HOLD, with evidence.</p></div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Start the lab by minute 30 of the slot. Students open Lab4_Code_Review_and_Release.ipynb in Colab. It creates the pr/close-claims branch, shows PR_DESCRIPTION.md and the diff, and switches to the PR branch before the gate. Fill in docs/RELEASE_CHECKLIST.md. Step 4 is 10 minutes for the fix and 5 for the decision. Walk around during step 1 and ask: which spec line does this change touch?</div></details><div class="frame"><div class="scale"><section id="debrief">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
+<p class="eyebrow">Debrief · 10 minutes</p>
+<h2>Who released, who held, and why?</h2>
+<div class="cards">
+<div class="card"><p class="tag">Caught by the AI review</p><h3>Partial answers accepted</h3><p><span class="code">answer in stored</span> lets “blue” claim the umbrella.</p></div>
+<div class="card"><p class="tag">Caught only by the spec</p><h3>close deletes the record</h3><p>No test and no AI review flagged it.</p></div>
+<div class="card"><p class="tag">Rejected</p><h3>SQL injection</h3><p>There is no SQL in this app.</p></div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>About 7 minutes here, then 3 for the lifecycle slide; “What to practise next” is also in the handout, so skip it if short of time. Take a show of hands first: RELEASE or HOLD. Then reveal. The headline is the second card: close silently deletes records instead of marking them closed, which only someone reading the spec catches. Also mention P3, close works on items that were never claimed. Bonus: with “answer in stored”, an empty answer is a substring of every answer, so session 3’s empty-answer bug comes back in the core. The right answer is HOLD, with evidence.</div></details><div class="frame"><div class="scale"><section id="lifecycle" class="dark">
+<p class="eyebrow">The whole lifecycle on one slide</p>
+<h2>Four sessions, one method</h2>
+<div class="flow">
+<div class="node"><p class="tag">S1</p><h3>Specify</h3><p>SPEC.md</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">S2</p><h3>Build</h3><p>A vertical slice</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">S3</p><h3>Repair</h3><p>A regression test</p></div>
+<p class="to">→</p>
+<div class="node"><p class="tag">S4</p><h3>Verify</h3><p>A release gate</p></div>
+</div>
+<p class="big" style="font-size:56px">You own the spec, the evidence and the decision.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Pause here. The agents did a lot of the typing across four sessions. What they could not do was decide what the software should do, judge whether the evidence was enough, or take responsibility for releasing it.</div></details><div class="frame"><div class="scale"><section id="next">
+<p class="eyebrow">What to practise next</p>
+<h2>Three habits to take into your next project</h2>
+<div class="rows">
+<div class="row"><p class="k">Plan</p><p>Spec → plan → one task at a time.</p></div>
+<div class="row"><p class="k">Repair</p><p>Write the failing test before the fix.</p></div>
+<div class="row"><p class="k">Release</p><p>Never merge on an agent’s “all tests pass” alone.</p></div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>The repo stays available after the school; students can redo any lab from its start branch.</div></details><div class="frame"><div class="scale"><section id="exit" class="dark" style="justify-content:center">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step">Repair</span><span class="step on">Verify</span></div>
+<p class="eyebrow">Exit ticket · individual · no AI · 5 minutes</p>
+<p class="big">The agent says “all tests pass, ready to ship.”</p>
+<p class="lead">Name the evidence you still need before you would release.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Full marks for any three of these. Acceptance checks written independently pass. The diff was reviewed against the spec. Tests were not weakened (git diff tests/). Each AI finding was proved or rejected. Lint and security checks pass. The gate didn’t say CANNOT VERIFY.</div></details></div>
+<script>function fit(){document.querySelectorAll('.frame').forEach(f=>f.firstChild.style.transform='scale('+f.clientWidth/1920+')')}addEventListener('resize',fit);fit();</script>
+</body></html>

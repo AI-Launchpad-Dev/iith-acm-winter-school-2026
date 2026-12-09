@@ -1,0 +1,12 @@
+<section id="meaningful">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">What makes a test meaningful</p>
+<h2>A good test fails when the behaviour is wrong</h2>
+<div class="rows">
+<div class="row"><p class="k">Fails for real</p><p>Break the code on purpose. Does the test go red? If not, it can’t catch that bug.</p></div>
+<div class="row"><p class="k">Checks the spec</p><p>Assert what AC8 promises (“item stays open”), not how the code happens to work inside.</p></div>
+<div class="row"><p class="k">Edges included</p><p>The boundary and negative cases from session 1: empty answer, exactly 7 days, wrong case.</p></div>
+</div>
+<p class="prompt" style="font-size:26px">with pytest.raises(LostFoundError):<br>&nbsp;&nbsp;&nbsp;&nbsp;claim_item(store, item_id, name="Stranger", answer="red")<br>assert get_item(store, item_id)["status"] == "open"</p>
+<aside>Walk through the three rows, then the code. This example uses a wrong answer on purpose. Students write their own regression test for the lab’s bug; don’t hint which case it is.</aside>
+</section>

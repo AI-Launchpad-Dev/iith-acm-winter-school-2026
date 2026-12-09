@@ -1,0 +1,13 @@
+<section id="lab">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Lab 3 · 45 minutes · pairs</p>
+<h2>Find and fix the umbrella regression</h2>
+<div class="timeline">
+<div class="slot"><p class="min">10 min</p><h3>Merge + reproduce</h3><p>Merge <span class="code">feature/unclaimed-report</span>. Tests: green! Reproduce the bug by hand anyway.</p></div>
+<div class="slot"><p class="min">15 min</p><h3>Failing test</h3><p>Write a regression test and watch it fail. Another pair checks that it fails.</p></div>
+<div class="slot"><p class="min">10 min</p><h3>Hypotheses</h3><p>Agent lists 2–3. You confirm one with evidence.</p></div>
+<div class="slot"><p class="min">10 min</p><h3>Fix + verify</h3><p>No edits to existing tests. Run the full suite. Check <span class="code">git diff tests/</span>.</p></div>
+</div>
+<p class="lead"><b>Stretch:</b> the silent off‑by‑one in <span class="code">unclaimed --days 7</span>, then the harder branch.</p>
+<aside>Start with Students open Lab3_Regression_Testing_and_Debugging.ipynb in Colab; it starts at s3-start with the bug report. The test skeleton is in the notebook. Gate: no implementation change until a neighbouring pair has seen the test fail; you spot-check a few pairs. Start the lab by minute 30 of the slot. Stretch: write a boundary test for an item exactly 7 days old, then merge feature/unclaimed-report-hard, which adds a case-sensitivity bug that the existing suite does catch.</aside>
+</section>

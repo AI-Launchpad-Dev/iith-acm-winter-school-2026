@@ -1,0 +1,11 @@
+<section id="debrief">
+<div class="strip"><span class="step">Specify</span><span class="step">Build</span><span class="step on">Repair</span><span class="step">Verify</span></div>
+<p class="eyebrow">Debrief · 10 minutes</p>
+<h2>Which “fix” was wrong, and what caught it?</h2>
+<div class="cards">
+<div class="card"><p class="tag">Ask</p><h3>Did anyone fix only the CLI?</h3><p>The core still accepted an empty answer. Which test would show it?</p></div>
+<div class="card"><p class="tag">Ask</p><h3>Did the agent touch a test?</h3><p>What did <span class="code">git diff tests/</span> show?</p></div>
+<div class="card"><p class="tag">Ask</p><h3>The suite was green after the merge</h3><p>What did that green actually tell you?</p></div>
+</div>
+<aside>The key takeaway is the green-but-broken suite: tests are evidence only about what they test. Tomorrow’s session (session 4) builds on that: an agent’s pull request says “all tests pass”, and the job is to decide whether it can be released.</aside>
+</section>
