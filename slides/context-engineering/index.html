@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Context Engineering: writing prompts that work</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"><style>:root{--ink:#13203A;--paper:#F7F6F2;--card:#FFFFFF;--line:#DEDBD2;--body:#3B4660;--muted:#5D6880;--teal:#16716F;--amber:#F2A93B;--amber-soft:#FCEBCB;--red:#B4232F;--green:#1E6B3A;--darkbody:#C9D3E6}
+section{padding:128px;background:var(--paper);color:var(--body);font-family:'Inter',Arial,sans-serif;font-size:32px;line-height:1.35;display:flex;flex-direction:column;gap:40px}
+section.dark{background:var(--ink);color:var(--darkbody)}
+section.accent{background:var(--amber);color:var(--ink)}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;color:var(--ink);margin:0;line-height:1.08}
+h1{font-size:96px;font-weight:700;letter-spacing:-1px}
+h2{font-size:64px;font-weight:700}
+h3{font-size:36px;font-weight:700}
+p{margin:0}
+section.dark h1,section.dark h2,section.dark h3{color:#F7F6F2}
+.eyebrow{font-family:'Space Grotesk',Arial,sans-serif;font-size:26px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--teal)}
+section.dark .eyebrow{color:var(--amber)}
+.lead{font-size:40px;line-height:1.3;color:var(--body);max-width:1500px}
+section.dark .lead{color:var(--darkbody)}
+.small{font-size:26px;color:var(--muted)}
+section.dark .small{color:#9FB0CC}
+.strip{position:absolute;top:56px;right:128px;width:880px;display:flex;gap:12px;justify-content:flex-end}
+.strip .step{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:2px;padding:6px 18px;border-radius:999px;border:2px solid var(--line);color:var(--muted)}
+.strip .step.on{background:var(--ink);border-color:var(--ink);color:#F7F6F2}
+section.dark .strip .step{border-color:#3A4A6B;color:#8FA0BF}
+section.dark .strip .step.on{background:var(--amber);border-color:var(--amber);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+.cards.four{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:40px;display:flex;flex-direction:column;gap:16px}
+.card p{font-size:28px;color:var(--body)}
+.card .tag{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal)}
+section.dark .card{background:#1C2B4A;border-color:#2F4068}
+section.dark .card p{color:var(--darkbody)}
+section.dark .card .tag{color:var(--amber)}
+.prompt{font-family:'JetBrains Mono','Courier New',monospace;font-size:28px;line-height:1.45;background:var(--ink);color:#EAF0FA;border-radius:20px;padding:36px 44px}
+section.dark .prompt{background:#0B1528;border:2px solid #2F4068}
+.code{font-family:'JetBrains Mono','Courier New',monospace;font-size:0.9em;color:var(--teal);font-weight:700}
+section.dark .code{color:var(--amber)}
+.pair{display:grid;grid-template-columns:1fr 80px 1fr;gap:24px;align-items:center}
+.bad,.good{border-radius:20px;padding:22px 32px;font-size:28px;line-height:1.3}
+.bad{background:#F6E3E3;color:#5A1A20}
+.good{background:#DFF0E5;color:#163D24}
+.arrow{font-family:'Space Grotesk',Arial,sans-serif;font-size:48px;font-weight:700;color:var(--muted);text-align:center}
+.label{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:24px;letter-spacing:2px;text-transform:uppercase}
+.rows{display:flex;flex-direction:column;gap:20px}
+.row{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:baseline;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px 32px}
+.row .k{font-family:'Space Grotesk',Arial,sans-serif;font-weight:700;font-size:28px;color:var(--teal)}
+.row p{font-size:30px}
+.flow{display:flex;gap:20px;align-items:stretch}
+.flow .node{flex:1;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:32px;display:flex;flex-direction:column;gap:12px}
+.flow .node h3{font-size:34px}
+.flow .node p{font-size:26px}
+.flow .to{font-family:'Space Grotesk',Arial,sans-serif;font-size:56px;font-weight:700;color:var(--amber);align-self:center}
+.big{font-family:'Space Grotesk',Arial,sans-serif;font-size:72px;font-weight:700;line-height:1.1;color:var(--ink);max-width:1600px}
+section.dark .big{color:#F7F6F2}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.slot{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:30px;display:flex;flex-direction:column;gap:12px}
+.slot .min{font-family:'Space Grotesk',Arial,sans-serif;font-size:44px;font-weight:700;color:var(--teal)}
+.slot p{font-size:26px}
+.foot{position:absolute;bottom:64px;left:128px;width:1664px;font-size:24px;color:var(--muted)}
+section.dark .foot{color:#8FA0BF}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.card,.slot,.flow .node,.row{animation:rise .5s ease-out both}
+.cards > :nth-child(2),.timeline > :nth-child(2),.rows > :nth-child(2){animation-delay:.12s}
+.cards > :nth-child(3),.timeline > :nth-child(3),.rows > :nth-child(3){animation-delay:.24s}
+.cards > :nth-child(4),.timeline > :nth-child(4),.rows > :nth-child(4){animation-delay:.36s}
+.rows > :nth-child(5){animation-delay:.48s}
+.flow > :nth-child(3){animation-delay:.15s}.flow > :nth-child(5){animation-delay:.3s}.flow > :nth-child(7){animation-delay:.45s}
+.flow .node .tag{font-family:'Space Grotesk',Arial,sans-serif;font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal)}
+.scope{display:grid;grid-template-columns:repeat(5,1fr);gap:22px}
+.scope .card{padding:30px 28px;gap:10px}
+.scope .card .letter{font-family:'Space Grotesk',Arial,sans-serif;font-size:72px;font-weight:700;line-height:1;color:var(--amber)}
+.scope h3{font-size:32px}
+.scope .card p{font-size:24px}
+.fix{font-family:'Space Grotesk',Arial,sans-serif;font-size:22px;font-weight:700;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.mono{font-family:'JetBrains Mono','Courier New',monospace;font-size:24px;line-height:1.45;white-space:pre-wrap}
+
+.scale *{animation:none!important}
+body{margin:0;background:#e9e7e1;font-family:Inter,Arial,sans-serif}
+.wrap{max-width:1100px;margin:24px auto;padding:0 16px}
+.frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;margin-top:24px;box-shadow:0 2px 10px rgba(0,0,0,.15);background:#F7F6F2}
+.scale{position:absolute;top:0;left:0;width:1920px;height:1080px;transform-origin:0 0}
+.scale>section{width:1920px;height:1080px;box-sizing:border-box;position:relative}
+.notes{font-size:15px;color:#3B4660;background:#fff;padding:8px 14px;border:1px solid #DEDBD2}
+@media print{.notes{display:none}.frame{break-inside:avoid;box-shadow:none}}
+</style></head><body><div class="wrap"><h1 style="font-size:28px">Context Engineering: writing prompts that work</h1>
+<p style="font-size:15px">Static viewer generated from this folder's deck source. Print to PDF from the browser for a handout.</p>
+<div class="frame"><div class="scale"><section id="cover" class="dark" style="justify-content:center">
+<div class="strip"><span class="step">Spot the gap</span><span class="step">Supply the context</span><span class="step">Check the outcome</span></div>
+<p class="eyebrow">ACM India Winter School 2026 · IIT Hyderabad · Bonus session · 30 minutes</p>
+<h1>Context Engineering: writing prompts that work</h1>
+<p class="lead">How to tell a good prompt from a bad one, and how to fix the bad ones</p>
+<p class="small">Koundinya · 20‑minute talk + 10‑minute Prompt Repair Challenge</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>You asked for this one: how do I write good prompts, and how do I get the intuition to spot a bad one? The honest answer is that there are no magic words. A good prompt gives the model the information it needs and makes it possible to check the answer. Timing: hook and mental model 4 minutes, the three tests 3, SCOPE 2, three worked examples 6, “more is not better” 2, coding agents 2, the loop 1, then 10 minutes of hands‑on prompt repair. The strip at the top is the whole talk in three steps: spot the gap, supply the context, check the outcome.</div></details><div class="frame"><div class="scale"><section id="hook">
+<div class="strip"><span class="step on">Spot the gap</span><span class="step">Supply the context</span><span class="step">Check the outcome</span></div>
+<p class="eyebrow">Warm‑up · 2 minutes</p>
+<h2>“Build a search function.”</h2>
+<p class="lead" style="font-size:34px">Before anyone asks an AI: what exactly did I ask for? Shout out what you would build.</p>
+<div class="cards four" style="gap:22px">
+<div class="card" style="padding:28px"><p class="tag">Reading 1</p><p>Keyword search over item titles in Lost &amp; Found</p></div>
+<div class="card" style="padding:28px"><p class="tag">Reading 2</p><p>Exact match on an item ID</p></div>
+<div class="card" style="padding:28px"><p class="tag">Reading 3</p><p>Binary search on a sorted list (it’s a DSA course, right?)</p></div>
+<div class="card" style="padding:28px"><p class="tag">Reading 4</p><p>A search box in a web page, with a backend</p></div>
+</div>
+<p class="big" style="font-size:52px">Ambiguity exists before the AI does. The model just picks one reading, confidently.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(2 min) Ask the room first and collect 3–4 readings before revealing the cards. You will get all four, and often more. Then point out: none of these is wrong. The request is. A model has to pick one, and it will pick it confidently, so you won’t notice it guessed. This is the same lesson as the warden’s email in session 1: “search should be easy” could be built many ways. Today we apply it to every prompt you write, not only to specs.</div></details><div class="frame"><div class="scale"><section id="sees">
+<div class="strip"><span class="step on">Spot the gap</span><span class="step">Supply the context</span><span class="step">Check the outcome</span></div>
+<p class="eyebrow">Mental model</p>
+<h2>What does the model know about <i>your</i> task?</h2>
+<div class="flow">
+<div class="node"><p class="tag">Instructions</p><p>What you typed now, plus any system or project instructions</p></div>
+<div class="node"><p class="tag">Conversation</p><p>Earlier messages in this chat (if still included)</p></div>
+<div class="node"><p class="tag">What you supplied</p><p>Pasted code, errors, data, examples</p></div>
+<div class="node"><p class="tag">Files &amp; tool results</p><p>Only the ones it was given or fetched</p></div>
+</div>
+<p class="lead" style="font-size:34px">Not in the window: <b>your head</b>, your course, your deadline, the repo it never opened. Think of a knowledgeable new colleague who <b>doesn’t automatically know your situation</b>.</p>
+<div class="cards two" style="gap:22px">
+<div class="card" style="padding:26px 30px"><p class="tag">Prompt engineering</p><p>Designing instructions and inputs to guide model behaviour.</p></div>
+<div class="card" style="padding:26px 30px"><p class="tag">Context engineering</p><p>Selecting, organising and supplying the information the model needs for a task.</p></div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(2 min) The single most useful idea today: the model brings general knowledge from training, but it knows nothing about your specific situation unless it is in its context window. Information existing somewhere (your repo, your lecture notes, your head) is not the same as information available to the model. A useful picture is a very capable new colleague on their first day: they know a lot in general, but nothing about you, your project or what you already tried. Two terms, one line each. Prompt engineering is designing the instructions and inputs. Context engineering is the wider job of choosing, organising and supplying the information the model needs. The phrase is used this way in Anthropic’s 2025 engineering post “Effective context engineering for AI agents”, which we will come back to for agents.</div></details><div class="frame"><div class="scale"><section id="why">
+<div class="strip"><span class="step on">Spot the gap</span><span class="step">Supply the context</span><span class="step">Check the outcome</span></div>
+<p class="eyebrow">Why good models give bad answers</p>
+<h2>Five usual suspects</h2>
+<div class="rows" style="gap:16px">
+<div class="row"><p class="k">Missing information</p><p>It never saw the error message, the data format or your constraints.</p></div>
+<div class="row"><p class="k">Ambiguity</p><p>The request has several reasonable readings; it picked one.</p></div>
+<div class="row"><p class="k">Contradiction</p><p>“Keep it short” … “explain every step”. It can’t satisfy both.</p></div>
+<div class="row"><p class="k">Noise</p><p>Irrelevant pasted text crowds out the part that matters.</p></div>
+<div class="row"><p class="k">Model limits</p><p>Sometimes the context was fine and the model is simply wrong.</p></div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(1 min) Read these quickly; they set up the three tests on the next slide. Four of the five are about context, which you control. The fifth is a reminder that a perfect prompt does not guarantee a correct answer, which is why the last step of the talk is “check the outcome”.</div></details><div class="frame"><div class="scale"><section id="tests">
+<div class="strip"><span class="step on">Spot the gap</span><span class="step">Supply the context</span><span class="step">Check the outcome</span></div>
+<p class="eyebrow">Spot the gap · building intuition</p>
+<h2>Three tests to run before you press Enter</h2>
+<div class="cards" style="gap:26px">
+<div class="card"><p class="tag">1 · Two‑people test</p><h3>Ambiguity</h3><p>Could two competent people read this and produce different things?</p><p class="small">If yes, the model may produce either.</p></div>
+<div class="card"><p class="tag">2 · New‑colleague test</p><h3>Information</h3><p>Would a smart new teammate, with no memory of you, have everything needed to do it well?</p><p class="small">If not, the model doesn’t either.</p></div>
+<div class="card"><p class="tag">3 · Spot‑the‑wrong‑answer test</p><h3>Verification</h3><p>Could I tell a correct answer from a convincing but wrong one?</p><p class="small">If not, say what “correct” means.</p></div>
+</div>
+<p class="lead" style="font-size:32px">Intuition = running these three questions so often they become automatic.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(3 min) This is the answer to “how do I develop intuition?”. Intuition is a habit of asking a few questions quickly. Test 1 is the session‑1 ambiguity test: if two good engineers could build different things, rewrite it. Test 2 imagines handing the message to a brilliant stranger: what would they need to ask you? Those questions are exactly what is missing from the prompt. Test 3 is the one students skip: if you cannot tell a right answer from a plausible wrong one, you will accept the first fluent answer. Try it live on “Build a search function”: it fails all three.</div></details><div class="frame"><div class="scale"><section id="scope" style="gap:24px">
+<div class="strip"><span class="step">Spot the gap</span><span class="step on">Supply the context</span><span class="step">Check the outcome</span></div>
+<p class="eyebrow">Supply the context · a checklist</p>
+<h2>SCOPE: five questions that fix most prompts</h2>
+<div class="scope">
+<div class="card"><p class="letter">S</p><h3>Situation</h3><p>What background does it need? Who are you, what is this for, what did you already try?</p></div>
+<div class="card"><p class="letter">C</p><h3>Constraints</h3><p>Rules and limits: language, libraries, length, what <b>not</b> to do.</p></div>
+<div class="card"><p class="letter">O</p><h3>Objective</h3><p>What exactly should it accomplish, and why?</p></div>
+<div class="card"><p class="letter">P</p><h3>Product</h3><p>What should the output look like? Code only, a table, 3 bullets…</p></div>
+<div class="card"><p class="letter">E</p><h3>Evidence</h3><p>Facts and examples you supply, <b>and</b> how correctness will be checked.</p></div>
+</div>
+<div class="cards two" style="gap:22px">
+<div class="card" style="padding:24px 30px"><p class="tag">Can’t fill a letter yourself?</p><p>If the gap could change the answer: “Ask me clarifying questions before you answer.” Otherwise: “State your assumptions.”</p></div>
+<div class="card" style="padding:24px 30px"><p class="tag">Examples vs rules</p><p>A couple of good examples often show what you want better than a long list of rules. Keep the hard constraints anyway.</p></div>
+</div>
+<p class="small">SCOPE is a classroom mnemonic, not a research framework. Short tasks don’t need all five letters.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(2 min) The tests tell you something is missing; SCOPE tells you what to add. Walk the letters quickly; the examples on the next three slides do the real teaching. Two techniques sit on top. First, when you cannot supply the situation yourself (say you don’t know what details matter), ask the model to ask you questions first, but only when the missing detail could change the answer; otherwise ask it to state its assumptions so you can check them. Second, examples: one or two representative input/output examples often communicate better than ten rules. Anthropic’s 2025 context‑engineering post recommends a few diverse, canonical examples over a laundry list of edge cases. But examples don’t replace hard constraints such as “standard library only”.</div></details><div class="frame"><div class="scale"><section id="ex-code" style="gap:28px">
+<div class="strip"><span class="step">Spot the gap</span><span class="step on">Supply the context</span><span class="step">Check the outcome</span></div>
+<p class="eyebrow">Example 1 · coding · 2 min</p>
+<h2>From vague to buildable</h2>
+<div style="display:grid;grid-template-columns:560px 1fr;gap:32px;align-items:start">
+<div class="rows" style="gap:18px"><div class="bad"><span class="label">Before</span><br>“Build a search function.”</div><div class="card" style="padding:24px 28px"><p class="tag">Tests it fails</p><p style="font-size:26px">Two‑people (4 readings), new‑colleague (what data?), wrong‑answer (what counts as a match?)</p></div><div class="card" style="padding:24px 28px"><p class="tag">Letters added</p><p style="font-size:26px"><b>S</b> data &amp; app · <b>C</b> stdlib + pytest · <b>O</b> behaviour · <b>P</b> function + tests · <b>E</b> examples</p></div></div>
+<div class="good mono"><span class="label" style="font-family:'Space Grotesk',Arial,sans-serif">After</span>
+<b>S</b> Python CLI app “Hostel Lost &amp; Found”. Items are
+  dicts in items.json: id, title, description, location.
+<b>O</b> Write search(items, query) returning the matching items.
+  A match ignores case and checks title, description
+  and location.
+<b>C</b> Standard library only for the code; pytest for
+  the tests. Don’t change the JSON format.
+<b>P</b> Just the function plus 3 pytest tests.
+<b>E</b> Query "IPHONE" matches title "iPhone 13".
+  Empty query returns [].
+  Check: the tests cover these rules; run them and
+  read the results yourself.</div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(2 min) This is the session‑1 example, now as a prompt. Read the left column first: which tests does “Build a search function” fail? All three. Then show how each letter removes one guess. Point out the E line does two jobs: it gives examples of expected behaviour and it says how we will check. Note the check is not just “the tests pass”: when the model writes both the code and the tests, you must check the tests actually cover the rules, which is the lesson of sessions 3 and 4. Notice the after‑prompt is not long because of politeness or magic phrases; every line is information.</div></details><div class="frame"><div class="scale"><section id="ex-debug" style="gap:28px">
+<div class="strip"><span class="step">Spot the gap</span><span class="step on">Supply the context</span><span class="step">Check the outcome</span></div>
+<p class="eyebrow">Example 2 · debugging · 2 min</p>
+<h2>Give evidence, not just symptoms</h2>
+<div style="display:grid;grid-template-columns:560px 1fr;gap:32px;align-items:start">
+<div class="rows" style="gap:18px"><div class="bad"><span class="label">Before</span><br>“My Python program crashes. Fix it.”</div><div class="card" style="padding:24px 28px"><p class="tag">Tests it fails</p><p style="font-size:26px">New‑colleague: no code, no error, no way to reproduce. Wrong‑answer: “fixed” how?</p></div><div class="card" style="padding:24px 28px"><p class="tag">Letters added</p><p style="font-size:26px"><b>S</b> code + traceback · <b>O</b> cause first · <b>C</b> minimal change · <b>P</b> explanation + diff · <b>E</b> expected vs actual</p></div></div>
+<div class="good mono"><span class="label" style="font-family:'Space Grotesk',Arial,sans-serif">After</span>
+<b>S</b> Running `python grades.py marks.csv` crashes:
+  ZeroDivisionError: division by zero, in average(),
+  line 12. [paste only average() + the traceback]
+<b>E</b> Expected: a student with no marks yet shows
+  "N/A". Actual: the whole report crashes. Two new
+  students joined this week with no marks.
+<b>O</b> Explain the cause first, then fix it.
+<b>C</b> Smallest change; keep existing behaviour.
+<b>P</b> 2–3 sentence cause, then a diff, then one test
+  that fails before the fix and passes after.</div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(2 min) This example is deliberately not from Lost &amp; Found, so it does not give away card B. Debugging is where students lose the most time with AI. A model cannot reproduce your bug, so you must hand over the evidence: the exact command, the exact error, and expected versus actual behaviour. Note what is NOT pasted: the whole 600‑line file. Paste the function and the traceback. Asking for the cause first stops the model from guessing a patch, and asking for a test that fails before the fix links to session 3.</div></details><div class="frame"><div class="scale"><section id="ex-learn" style="gap:28px">
+<div class="strip"><span class="step">Spot the gap</span><span class="step on">Supply the context</span><span class="step">Check the outcome</span></div>
+<p class="eyebrow">Example 3 · learning · 2 min</p>
+<h2>Make the AI your tutor, not your answer key</h2>
+<div style="display:grid;grid-template-columns:560px 1fr;gap:32px;align-items:start">
+<div class="rows" style="gap:18px"><div class="bad"><span class="label">Before</span><br>“Teach me dynamic programming.”</div><div class="card" style="padding:24px 28px"><p class="tag">Tests it fails</p><p style="font-size:26px">Two‑people: a 1‑page intro or a 40‑page tutorial? New‑colleague: what do you already know?</p></div><div class="card" style="padding:24px 28px"><p class="tag">Letters added</p><p style="font-size:26px"><b>S</b> your level · <b>O</b> one learning goal · <b>P</b> worked example + question · <b>C</b> no answer yet · <b>E</b> check by explaining back</p></div></div>
+<div class="good mono"><span class="label" style="font-family:'Space Grotesk',Arial,sans-serif">After</span>
+<b>S</b> I’m a 2nd‑year CS student. I know recursion
+  and Big‑O, but DP feels like magic.
+<b>O</b> I want to see why memoisation speeds up
+  recursion, so I can spot DP problems myself.
+<b>P</b> One worked example (Fibonacci), with the
+  call tree before and after memoising. Then give
+  me one similar problem.
+<b>C</b> Don’t give its solution until I try.
+<b>E</b> Then check my explanation and tell me
+  what I got wrong.</div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(2 min) The same checklist works outside code. The before‑prompt gets a generic tutorial pitched at nobody. The after‑prompt tells it your level, one specific goal, the format that helps you learn, and a constraint that protects your own learning: don’t give the answer yet. E here is how you check you learned it: explain it back and get corrected.</div></details><div class="frame"><div class="scale"><section id="more">
+<div class="strip"><span class="step">Spot the gap</span><span class="step on">Supply the context</span><span class="step">Check the outcome</span></div>
+<p class="eyebrow">Selection, not accumulation</p>
+<h2>More context is not always better</h2>
+<div class="cards">
+<div class="card"><p class="tag">Missing</p><h3>“Fix my code.”</h3><p>The model guesses. Confident guesses look like answers.</p></div>
+<div class="card" style="border-color:#16716F;border-width:4px"><p class="tag">Relevant</p><h3>The function + the traceback + expected vs actual</h3><p>Everything needed, nothing more.</p></div>
+<div class="card"><p class="tag">Excessive</p><h3>Whole repo + 3 old chats + lecture PDF</h3><p>The signal is buried; old, contradictory instructions leak in.</p></div>
+</div>
+<div class="rows" style="gap:14px">
+<div class="row" style="grid-template-columns:300px 1fr;padding:18px 30px"><p class="k">Context hygiene</p><p>Cut what’s irrelevant · resolve contradictions · start a fresh chat when the topic changes</p></div>
+<div class="row" style="grid-template-columns:300px 1fr;padding:18px 30px"><p class="k" style="color:#B4232F">Never paste</p><p>Passwords, API keys, tokens, other people’s personal data</p></div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(2 min) Students often overcorrect after the previous slides and paste everything. Models have a finite attention budget: Anthropic’s context‑engineering post describes “context rot”, where recall gets worse as the context grows. The skill is selection: the smallest set of high‑signal information. Long chats also carry old instructions that may contradict new ones, so start a fresh chat when you change topic. And a hygiene rule that matters for real projects: never paste secrets or other people’s personal data into a prompt.</div></details><div class="frame"><div class="scale"><section id="agent">
+<div class="strip"><span class="step">Spot the gap</span><span class="step on">Supply the context</span><span class="step">Check the outcome</span></div>
+<p class="eyebrow">Bridge to sessions 1–2</p>
+<h2>What context does a coding agent see?</h2>
+<div class="flow">
+<div class="node"><p class="tag">Standing context</p><h3>AGENTS.md</h3><p>Standing rules, when the agent loads it</p></div>
+<div class="node"><p class="tag">Task context</p><h3>SPEC.md + your request</h3><p>Task requirements, when supplied or read</p></div>
+<div class="node"><p class="tag">Fetched on demand</p><h3>Files &amp; tool results</h3><p>Only what it opens, runs or searches</p></div>
+<div class="node"><p class="tag">Feedback</p><h3>Test output</h3><p>Evidence it can act on</p></div>
+</div>
+<div class="rows" style="gap:14px">
+<div class="row" style="grid-template-columns:420px 1fr;padding:18px 30px"><p class="k">Point, don’t paste</p><p>“Read src/search.py and tests/test_search.py” beats pasting the repo.</p></div>
+<div class="row" style="grid-template-columns:420px 1fr;padding:18px 30px"><p class="k">Examples + hard rules</p><p>One good example of the pattern, plus “stdlib only”, “don’t edit tests”.</p></div>
+<div class="row" style="grid-template-columns:420px 1fr;padding:18px 30px"><p class="k">Start fresh when useful</p><p>Carry over the decisions, constraints and unfinished work; leave the rest of the old chat behind.</p></div>
+</div>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(2 min) This links today to what you did in sessions 1 and 2. A spec is context engineering for one feature; AGENTS.md is context engineering for every task. Not every agent loads AGENTS.md automatically (it depends on the tool), and a coding agent does not automatically read your whole repository: it sees its instructions, the files it opens and the output of the tools it runs. So tell it where to look. Anthropic describes agents pulling information “just in time” with tools, and keeping notes outside the context window for long tasks; we will not go deeper here, because Amrit and Niyati cover harnesses and orchestration.</div></details><div class="frame"><div class="scale"><section id="loop">
+<div class="strip"><span class="step">Spot the gap</span><span class="step">Supply the context</span><span class="step on">Check the outcome</span></div>
+<p class="eyebrow">Check the outcome</p>
+<h2>Prompting is an experiment, not a spell</h2>
+<div class="flow">
+<div class="node"><h3>Write</h3><p>Run the 3 tests, apply SCOPE</p></div><p class="to">→</p>
+<div class="node"><h3>Observe</h3><p>Read the answer critically</p></div><p class="to">→</p>
+<div class="node"><h3>Evaluate</h3><p>Against your E: not against how fluent it sounds</p></div><p class="to">→</p>
+<div class="node"><h3>Refine</h3><p>Change one thing, run again</p></div>
+</div>
+<div class="card" style="padding:30px 36px"><p class="tag">A bad answer is a clue</p><p style="font-size:30px">Ask which SCOPE ingredient was <b>missing, unclear or incorrect</b>. If the context is adequate, suspect the model and <b>verify independently</b>.</p></div>
+<p class="small">A good prompt can still get a wrong answer, and a vague prompt can get lucky. To compare two prompts fairly: same model, fresh chats, same criteria. One comparison proves little.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>(1 min) Close the talk with the loop. The important habit: judge the answer against what you said “correct” means, not against how confident or well‑written it sounds. When an answer is bad, treat it as a diagnosis: usually some ingredient was missing, unclear or wrong. But not always: models make mistakes even with good context, so check independently (run the code, test it, look it up). For the exercise: compare prompts in fresh chats with the same model so the earlier conversation doesn’t help the second prompt.</div></details><div class="frame"><div class="scale"><section id="challenge" style="gap:30px">
+<div class="strip"><span class="step">Spot the gap</span><span class="step">Supply the context</span><span class="step">Check the outcome</span></div>
+<p class="eyebrow">Hands‑on · 10 minutes · pairs</p>
+<h2>The Prompt Repair Challenge</h2>
+<div class="cards" style="gap:22px">
+<div class="card" style="padding:26px 30px"><p class="tag">Card A · coding</p><p class="mono" style="font-size:24px">“Write Python code to search lost items.”</p></div>
+<div class="card" style="padding:26px 30px"><p class="tag">Card B · debugging</p><p class="mono" style="font-size:24px">“My Python program crashes. Fix it.”</p></div>
+<div class="card" style="padding:26px 30px"><p class="tag">Card C · learning</p><p class="mono" style="font-size:24px">“Teach me dynamic programming.”</p></div>
+</div>
+<div class="timeline">
+<div class="slot"><p class="min">2 min</p><h3>Diagnose</h3><p>Pick a card. Which of the 3 tests does it fail?</p></div>
+<div class="slot"><p class="min">3 min</p><h3>Repair</h3><p>Rewrite with SCOPE, using only the facts on the card. Predict what will improve.</p></div>
+<div class="slot"><p class="min">3 min</p><h3>Run both</h3><p>Same free model, two fresh chats. Compare against your E.</p></div>
+<div class="slot"><p class="min">2 min</p><h3>Swap + exit</h3><p>Another pair runs the 3 tests on your rewrite. Then the exit question.</p></div>
+</div>
+<p class="small">Any free chatbot works (Gemini, ChatGPT free tier, or Groq’s playground). Use the facts on your task card; don’t invent requirements.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Hand out task cards; their text is in context-engineering/TASK_CARDS.md in the repo. The cards matter: the point is to repair a prompt with real information, not to invent requirements. Card A gives the item fields and matching rules from Lost &amp; Found; card B gives a short function and a traceback; card C gives a learner profile and goal. Keep strict time: call each phase aloud. If the room has no network, skip “run both” and make the swap 5 minutes. Walk the room and look for two common mistakes: adding politeness or “you are an expert” instead of information, and pasting the whole card instead of choosing what matters.</div></details><div class="frame"><div class="scale"><section id="exit" class="dark" style="justify-content:center">
+<div class="strip"><span class="step">Spot the gap</span><span class="step">Supply the context</span><span class="step">Check the outcome</span></div>
+<p class="eyebrow">Exit question · last minute of the challenge</p>
+<p class="big">Which piece of information you added made the biggest difference, and why?</p>
+<p class="lead">Spot the gap → Supply the context → Check the outcome.</p>
+<p class="small">Don’t optimise the wording before you understand the task. Optimise the information the model needs to succeed.</p>
+
+</section>
+</div></div><details class="notes"><summary>Speaker notes</summary><div>Take 2–3 answers from the room. The usual winners are the error message (debugging), the data format and an example (coding), and the learner’s level (learning). Close with the takeaway line: no magic words, just the right information, and a way to check.</div></details></div>
+<script>function fit(){document.querySelectorAll('.frame').forEach(f=>f.firstChild.style.transform='scale('+f.clientWidth/1920+')')}addEventListener('resize',fit);fit();</script>
+</body></html>

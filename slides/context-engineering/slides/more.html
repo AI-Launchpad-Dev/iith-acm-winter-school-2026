@@ -1,0 +1,15 @@
+<section id="more">
+<div class="strip"><span class="step">Spot the gap</span><span class="step on">Supply the context</span><span class="step">Check the outcome</span></div>
+<p class="eyebrow">Selection, not accumulation</p>
+<h2>More context is not always better</h2>
+<div class="cards">
+<div class="card"><p class="tag">Missing</p><h3>“Fix my code.”</h3><p>The model guesses. Confident guesses look like answers.</p></div>
+<div class="card" style="border-color:#16716F;border-width:4px"><p class="tag">Relevant</p><h3>The function + the traceback + expected vs actual</h3><p>Everything needed, nothing more.</p></div>
+<div class="card"><p class="tag">Excessive</p><h3>Whole repo + 3 old chats + lecture PDF</h3><p>The signal is buried; old, contradictory instructions leak in.</p></div>
+</div>
+<div class="rows" style="gap:14px">
+<div class="row" style="grid-template-columns:300px 1fr;padding:18px 30px"><p class="k">Context hygiene</p><p>Cut what’s irrelevant · resolve contradictions · start a fresh chat when the topic changes</p></div>
+<div class="row" style="grid-template-columns:300px 1fr;padding:18px 30px"><p class="k" style="color:#B4232F">Never paste</p><p>Passwords, API keys, tokens, other people’s personal data</p></div>
+</div>
+<aside>(2 min) Students often overcorrect after the previous slides and paste everything. Models have a finite attention budget: Anthropic’s context‑engineering post describes “context rot”, where recall gets worse as the context grows. The skill is selection: the smallest set of high‑signal information. Long chats also carry old instructions that may contradict new ones, so start a fresh chat when you change topic. And a hygiene rule that matters for real projects: never paste secrets or other people’s personal data into a prompt.</aside>
+</section>

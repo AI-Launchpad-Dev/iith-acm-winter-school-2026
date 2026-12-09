@@ -1,0 +1,20 @@
+<section id="ex-debug" style="gap:28px">
+<div class="strip"><span class="step">Spot the gap</span><span class="step on">Supply the context</span><span class="step">Check the outcome</span></div>
+<p class="eyebrow">Example 2 · debugging · 2 min</p>
+<h2>Give evidence, not just symptoms</h2>
+<div style="display:grid;grid-template-columns:560px 1fr;gap:32px;align-items:start">
+<div class="rows" style="gap:18px"><div class="bad"><span class="label">Before</span><br>“My Python program crashes. Fix it.”</div><div class="card" style="padding:24px 28px"><p class="tag">Tests it fails</p><p style="font-size:26px">New‑colleague: no code, no error, no way to reproduce. Wrong‑answer: “fixed” how?</p></div><div class="card" style="padding:24px 28px"><p class="tag">Letters added</p><p style="font-size:26px"><b>S</b> code + traceback · <b>O</b> cause first · <b>C</b> minimal change · <b>P</b> explanation + diff · <b>E</b> expected vs actual</p></div></div>
+<div class="good mono"><span class="label" style="font-family:'Space Grotesk',Arial,sans-serif">After</span>
+<b>S</b> Running `python grades.py marks.csv` crashes:
+  ZeroDivisionError: division by zero, in average(),
+  line 12. [paste only average() + the traceback]
+<b>E</b> Expected: a student with no marks yet shows
+  "N/A". Actual: the whole report crashes. Two new
+  students joined this week with no marks.
+<b>O</b> Explain the cause first, then fix it.
+<b>C</b> Smallest change; keep existing behaviour.
+<b>P</b> 2–3 sentence cause, then a diff, then one test
+  that fails before the fix and passes after.</div>
+</div>
+<aside>(2 min) This example is deliberately not from Lost &amp; Found, so it does not give away card B. Debugging is where students lose the most time with AI. A model cannot reproduce your bug, so you must hand over the evidence: the exact command, the exact error, and expected versus actual behaviour. Note what is NOT pasted: the whole 600‑line file. Paste the function and the traceback. Asking for the cause first stops the model from guessing a patch, and asking for a test that fails before the fix links to session 3.</aside>
+</section>

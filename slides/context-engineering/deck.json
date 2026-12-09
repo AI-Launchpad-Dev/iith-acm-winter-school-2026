@@ -1,0 +1,61 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-09T13:04:37Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Context Engineering: writing prompts that work",
+  "order": [
+    "cover",
+    "hook",
+    "sees",
+    "why",
+    "tests",
+    "scope",
+    "ex-code",
+    "ex-debug",
+    "ex-learn",
+    "more",
+    "agent",
+    "loop",
+    "challenge",
+    "exit"
+  ],
+  "sections": {
+    "s0": {
+      "description": "Spot the gap: why prompts fail and three tests to spot a bad one",
+      "start": "cover"
+    },
+    "s1": {
+      "description": "Supply the context: SCOPE and three before/after examples",
+      "start": "scope"
+    },
+    "s2": {
+      "description": "Check the outcome, then the Prompt Repair Challenge",
+      "start": "loop"
+    }
+  },
+  "cover": "cover",
+  "faces": {
+    "space-grotesk": {
+      "family": "Space Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+    },
+    "jetbrains-mono": {
+      "family": "JetBrains Mono",
+      "href": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap"
+    }
+  },
+  "designSystems": []
+}

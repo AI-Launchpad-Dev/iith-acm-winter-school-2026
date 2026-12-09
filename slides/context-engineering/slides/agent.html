@@ -1,0 +1,17 @@
+<section id="agent">
+<div class="strip"><span class="step">Spot the gap</span><span class="step on">Supply the context</span><span class="step">Check the outcome</span></div>
+<p class="eyebrow">Bridge to sessions 1–2</p>
+<h2>What context does a coding agent see?</h2>
+<div class="flow">
+<div class="node"><p class="tag">Standing context</p><h3>AGENTS.md</h3><p>Standing rules, when the agent loads it</p></div>
+<div class="node"><p class="tag">Task context</p><h3>SPEC.md + your request</h3><p>Task requirements, when supplied or read</p></div>
+<div class="node"><p class="tag">Fetched on demand</p><h3>Files &amp; tool results</h3><p>Only what it opens, runs or searches</p></div>
+<div class="node"><p class="tag">Feedback</p><h3>Test output</h3><p>Evidence it can act on</p></div>
+</div>
+<div class="rows" style="gap:14px">
+<div class="row" style="grid-template-columns:420px 1fr;padding:18px 30px"><p class="k">Point, don’t paste</p><p>“Read src/search.py and tests/test_search.py” beats pasting the repo.</p></div>
+<div class="row" style="grid-template-columns:420px 1fr;padding:18px 30px"><p class="k">Examples + hard rules</p><p>One good example of the pattern, plus “stdlib only”, “don’t edit tests”.</p></div>
+<div class="row" style="grid-template-columns:420px 1fr;padding:18px 30px"><p class="k">Start fresh when useful</p><p>Carry over the decisions, constraints and unfinished work; leave the rest of the old chat behind.</p></div>
+</div>
+<aside>(2 min) This links today to what you did in sessions 1 and 2. A spec is context engineering for one feature; AGENTS.md is context engineering for every task. Not every agent loads AGENTS.md automatically (it depends on the tool), and a coding agent does not automatically read your whole repository: it sees its instructions, the files it opens and the output of the tools it runs. So tell it where to look. Anthropic describes agents pulling information “just in time” with tools, and keeping notes outside the context window for long tasks; we will not go deeper here, because Amrit and Niyati cover harnesses and orchestration.</aside>
+</section>

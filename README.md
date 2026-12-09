@@ -10,6 +10,7 @@ One small practice app, **Hostel Lost & Found** (a plain-Python CLI with JSON st
 | 2 | 9 Dec, 15:45 | Autonomous Prototyping with Coding Agents | [deck](slides/session-2-autonomous-prototyping/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AI-Launchpad-Dev/iith-acm-winter-school-2026/blob/main/labs/notebooks/Lab2_Autonomous_Prototyping.ipynb) |
 | 3 | 10 Dec, 09:00 | Regression Testing & Agent-Assisted Debugging | [deck](slides/session-3-regression-testing-and-debugging/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AI-Launchpad-Dev/iith-acm-winter-school-2026/blob/main/labs/notebooks/Lab3_Regression_Testing_and_Debugging.ipynb) |
 | 4 | 10 Dec, 10:45 | Code Review & Release Verification | [deck](slides/session-4-code-review-and-release/) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AI-Launchpad-Dev/iith-acm-winter-school-2026/blob/main/labs/notebooks/Lab4_Code_Review_and_Release.ipynb) |
+| Bonus | 30 min (time TBC) | Context Engineering: writing prompts that work | [deck](slides/context-engineering/) | [task cards](slides/context-engineering/TASK_CARDS.md) (no notebook) |
 
 ## For students: running a lab
 

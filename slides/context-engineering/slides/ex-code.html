@@ -1,0 +1,22 @@
+<section id="ex-code" style="gap:28px">
+<div class="strip"><span class="step">Spot the gap</span><span class="step on">Supply the context</span><span class="step">Check the outcome</span></div>
+<p class="eyebrow">Example 1 · coding · 2 min</p>
+<h2>From vague to buildable</h2>
+<div style="display:grid;grid-template-columns:560px 1fr;gap:32px;align-items:start">
+<div class="rows" style="gap:18px"><div class="bad"><span class="label">Before</span><br>“Build a search function.”</div><div class="card" style="padding:24px 28px"><p class="tag">Tests it fails</p><p style="font-size:26px">Two‑people (4 readings), new‑colleague (what data?), wrong‑answer (what counts as a match?)</p></div><div class="card" style="padding:24px 28px"><p class="tag">Letters added</p><p style="font-size:26px"><b>S</b> data &amp; app · <b>C</b> stdlib + pytest · <b>O</b> behaviour · <b>P</b> function + tests · <b>E</b> examples</p></div></div>
+<div class="good mono"><span class="label" style="font-family:'Space Grotesk',Arial,sans-serif">After</span>
+<b>S</b> Python CLI app “Hostel Lost &amp; Found”. Items are
+  dicts in items.json: id, title, description, location.
+<b>O</b> Write search(items, query) returning the matching items.
+  A match ignores case and checks title, description
+  and location.
+<b>C</b> Standard library only for the code; pytest for
+  the tests. Don’t change the JSON format.
+<b>P</b> Just the function plus 3 pytest tests.
+<b>E</b> Query "IPHONE" matches title "iPhone 13".
+  Empty query returns [].
+  Check: the tests cover these rules; run them and
+  read the results yourself.</div>
+</div>
+<aside>(2 min) This is the session‑1 example, now as a prompt. Read the left column first: which tests does “Build a search function” fail? All three. Then show how each letter removes one guess. Point out the E line does two jobs: it gives examples of expected behaviour and it says how we will check. Note the check is not just “the tests pass”: when the model writes both the code and the tests, you must check the tests actually cover the rules, which is the lesson of sessions 3 and 4. Notice the after‑prompt is not long because of politeness or magic phrases; every line is information.</aside>
+</section>

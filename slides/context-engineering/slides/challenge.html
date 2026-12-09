@@ -1,0 +1,18 @@
+<section id="challenge" style="gap:30px">
+<div class="strip"><span class="step">Spot the gap</span><span class="step">Supply the context</span><span class="step">Check the outcome</span></div>
+<p class="eyebrow">Hands‑on · 10 minutes · pairs</p>
+<h2>The Prompt Repair Challenge</h2>
+<div class="cards" style="gap:22px">
+<div class="card" style="padding:26px 30px"><p class="tag">Card A · coding</p><p class="mono" style="font-size:24px">“Write Python code to search lost items.”</p></div>
+<div class="card" style="padding:26px 30px"><p class="tag">Card B · debugging</p><p class="mono" style="font-size:24px">“My Python program crashes. Fix it.”</p></div>
+<div class="card" style="padding:26px 30px"><p class="tag">Card C · learning</p><p class="mono" style="font-size:24px">“Teach me dynamic programming.”</p></div>
+</div>
+<div class="timeline">
+<div class="slot"><p class="min">2 min</p><h3>Diagnose</h3><p>Pick a card. Which of the 3 tests does it fail?</p></div>
+<div class="slot"><p class="min">3 min</p><h3>Repair</h3><p>Rewrite with SCOPE, using only the facts on the card. Predict what will improve.</p></div>
+<div class="slot"><p class="min">3 min</p><h3>Run both</h3><p>Same free model, two fresh chats. Compare against your E.</p></div>
+<div class="slot"><p class="min">2 min</p><h3>Swap + exit</h3><p>Another pair runs the 3 tests on your rewrite. Then the exit question.</p></div>
+</div>
+<p class="small">Any free chatbot works (Gemini, ChatGPT free tier, or Groq’s playground). Use the facts on your task card; don’t invent requirements.</p>
+<aside>Hand out task cards; their text is in context-engineering/TASK_CARDS.md in the repo. The cards matter: the point is to repair a prompt with real information, not to invent requirements. Card A gives the item fields and matching rules from Lost &amp; Found; card B gives a short function and a traceback; card C gives a learner profile and goal. Keep strict time: call each phase aloud. If the room has no network, skip “run both” and make the swap 5 minutes. Walk the room and look for two common mistakes: adding politeness or “you are an expert” instead of information, and pasting the whole card instead of choosing what matters.</aside>
+</section>
